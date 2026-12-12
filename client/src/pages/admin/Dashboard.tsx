@@ -75,7 +75,7 @@ export default function AdminDashboard() {
   const createResetChallenge = trpc.vocational.createResetChallenge.useMutation();
   const resetResults = trpc.vocational.reset.useMutation({
     onSuccess: (data) => {
-      toast.success(`Se reiniciaron las métricas. Registros eliminados: ${data.deleted}`);
+      toast.success(`Se reiniciaron las métricas. Registros eliminados: ${data.deleted}.`);
       analytics.refetch();
     },
     onError: (err) => {
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
     }
 
     const firstConfirm = window.confirm(
-      "Primera confirmación: ¿estás seguro de reiniciar TODOS los resultados acumulados?"
+      "Primera confirmación: ¿Confirma el reinicio de todos los resultados acumulados?"
     );
     if (!firstConfirm) return;
 
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
       const { challenge } = await createResetChallenge.mutateAsync();
 
       const secondConfirm = window.confirm(
-        "Segunda confirmación: la copia de seguridad ya fue descargada. ¿Confirmás la eliminación permanente de todas las evaluaciones?"
+        "Segunda confirmación: la copia de seguridad ya fue descargada. ¿Confirma la eliminación permanente de todas las evaluaciones?"
       );
       if (secondConfirm) {
         await resetResults.mutateAsync({
@@ -226,7 +226,7 @@ export default function AdminDashboard() {
       return;
     }
     const idInput = window.prompt(
-      "Ingresá el ID numérico de la evaluación a suprimir (derecho al olvido / privacidad):"
+      "Ingrese el ID numérico de la evaluación a suprimir (derecho al olvido / privacidad):"
     );
     if (!idInput) return;
     const id = parseInt(idInput.trim(), 10);
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
       return;
     }
     const confirmed = window.confirm(
-      `¿Confirmás la eliminación permanente e irreversible de la evaluación #${id}?`
+      `¿Confirma la eliminación permanente e irreversible de la evaluación #${id}?`
     );
     if (confirmed) {
       deleteAssessment.mutate({ id });
@@ -293,7 +293,7 @@ export default function AdminDashboard() {
               onClick={() => setLocation("/")}
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-white/95 px-3 py-2 text-xs font-bold text-zinc-700 transition hover:border-[#B91C1C]/40 hover:bg-[#FEF2F2] hover:text-[#111827] dark:border-zinc-700/80 dark:bg-[#171A21] dark:text-zinc-300 dark:hover:border-red-400/50 dark:hover:bg-[#232732] dark:hover:text-white"
             >
-              <ArrowLeft size={14} /> <span className="hidden sm:inline">Ir al Test Público</span>
+              <ArrowLeft size={14} /> <span className="hidden sm:inline">Ir al test público</span>
             </button>
 
             <button
@@ -301,7 +301,7 @@ export default function AdminDashboard() {
               disabled={logoutMutation.isPending}
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-200/80 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 transition hover:bg-red-100 dark:border-red-400/25 dark:bg-red-500/15 dark:text-red-300 dark:hover:bg-red-500/25"
             >
-              <LogOut size={14} /> <span className="hidden sm:inline">Cerrar Sesión</span>
+              <LogOut size={14} /> <span className="hidden sm:inline">Cerrar sesión</span>
             </button>
 
             <ThemeToggle />
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
             </h2>
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
               Resultados agrupados Zero-PII de evaluaciones vocacionales del IES N.° 3 (Sede Central
-              y Susques).
+              y Unidad de Extensión Susques).
             </p>
           </div>
 
@@ -358,7 +358,7 @@ export default function AdminDashboard() {
                       />
                       <div className="ies-card absolute right-0 top-full z-20 mt-2 w-72 rounded-2xl p-2 shadow-2xl">
                         <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                          Tablas Dimensionales (Power BI)
+                          Tablas dimensionales (Power BI)
                         </div>
                         <button
                           type="button"
@@ -668,7 +668,7 @@ export default function AdminDashboard() {
                     </h3>
                     <p className="mb-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                       {hasSafeDemographicSample
-                        ? "Distribución por rangos etarios (S6: N<3 suprimido)"
+                        ? "Distribución por rangos etarios (S6: N < 3 suprimido)"
                         : "Requiere al menos 5 respuestas para proteger la privacidad"}
                     </p>
                     <SimpleBarsList
@@ -687,7 +687,7 @@ export default function AdminDashboard() {
                     </h3>
                     <p className="mb-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                       {hasSafeDemographicSample
-                        ? "Distribución por género (S6: N<3 suprimido)"
+                        ? "Distribución por género (S6: N < 3 suprimido)"
                         : "Requiere al menos 5 respuestas"}
                     </p>
                     <SimpleBarsList
@@ -704,7 +704,7 @@ export default function AdminDashboard() {
                     </h3>
                     <p className="mb-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                       {hasSafeDemographicSample
-                        ? "Contexto de los participantes (S6: N<3 suprimido)"
+                        ? "Contexto de los participantes (S6: N < 3 suprimido)"
                         : "Requiere al menos 5 respuestas para proteger la privacidad"}
                     </p>
                     <SimpleBarsList
@@ -723,7 +723,7 @@ export default function AdminDashboard() {
                     </h3>
                     <p className="mb-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                       {hasSafeDemographicSample
-                        ? "Distribución geográfica (S6: N<3 suprimido)"
+                        ? "Distribución geográfica (S6: N < 3 suprimido)"
                         : "Requiere al menos 5 respuestas"}
                     </p>
                     <SimpleBarsList

@@ -55,7 +55,7 @@ const EDUCATION_STATUSES = [
   "Secundario: último año",
   "Secundario: último año",
   "Egresé del secundario",
-  "Mayor de 25 años sin secundario completo (Res. 114-SE-02)",
+  "Mayor de 25 años sin secundario completo (Res. N.° 114-S.E.-2002)",
   "Estudio o trabajo actualmente",
 ];
 

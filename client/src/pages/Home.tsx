@@ -92,10 +92,10 @@ const localityOptions = [
   "Prefiero no indicarla",
 ];
 const educationOptions = [
-  "Secundario: 4.º o 5.º año",
+  "Secundario: 4.° o 5.° año",
   "Secundario: último año",
   "Egresé del secundario",
-  "Mayor de 25 años sin secundario completo (Res. 114-SE-02)",
+  "Mayor de 25 años sin secundario completo (Res. N.° 114-S.E.-2002)",
   "Estudio o trabajo actualmente",
   "Otra situación educativa",
 ];
@@ -162,9 +162,9 @@ function clearPersistedSession() {
 function estimateRemainingLabel(questionIndex: number, total: number): string {
   const remaining = Math.max(0, total - questionIndex);
   const seconds = remaining * 9;
-  if (seconds <= 55) return "Menos de 1 min restante";
+  if (seconds <= 55) return "Menos de 1 minuto restante";
   const minutes = Math.ceil(seconds / 60);
-  return `~${minutes} min restantes`;
+  return minutes === 1 ? "Aprox. 1 minuto restante" : `Aprox. ${minutes} minutos restantes`;
 }
 
 function roleLabel(role: (typeof QUESTIONS)[number]["itemRole"]): string {
@@ -256,7 +256,7 @@ function VocationalTestExperience() {
           ? "No detectamos señal vocacional suficiente: elegí al menos una situación que despierte tu interés."
           : error.data?.code === "FORBIDDEN"
           ? "El test no se encuentra disponible temporalmente."
-          : "No se pudo guardar el resultado. Revisá la conexión e intentá de nuevo."
+          : "No se pudo guardar el resultado. Revisá tu conexión e intentá nuevamente."
       );
     },
   });
@@ -271,10 +271,10 @@ function VocationalTestExperience() {
     if (profile.lastName.trim().length < 2) next.lastName = "Ingresá al menos 2 letras.";
     const age = Number(profile.age);
     if (!Number.isInteger(age) || age < 13 || age > 99)
-      next.age = "Ingresá una edad válida (13 a 99).";
+      next.age = "Ingresá una edad válida (13 a 99 años).";
     if (!profile.sex) next.sex = "Elegí una opción para continuar.";
-    if (!profile.locality) next.locality = "Elegí una localidad o la opción de preferencia.";
-    if (!profile.educationStatus) next.educationStatus = "Contanos tu situación educativa actual.";
+    if (!profile.locality) next.locality = "Seleccioná una localidad o la opción de preferencia.";
+    if (!profile.educationStatus) next.educationStatus = "Seleccioná tu situación educativa actual.";
     if (!profile.dataConsent)
       next.dataConsent = "Necesitamos tu consentimiento para guardar el resultado.";
     setErrors(next);
@@ -544,7 +544,7 @@ function Header({
           </span>
           <div className="leading-tight">
             <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#991B1B] dark:text-amber-300 sm:text-[11px]">
-              Oferta Académica 2027 · Sede Central y Susques
+              Oferta Académica 2027 · Sede Central y Extensión Susques
             </p>
             <p className="font-display text-base font-black tracking-tight text-[#111827] dark:text-zinc-100 sm:text-lg">
               {INSTITUTIONAL_INFO.shortName}
@@ -559,7 +559,7 @@ function Header({
               className="hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-[#B91C1C]/20 bg-[#FEF2F2] px-3.5 py-2 text-xs font-extrabold text-[#991B1B] transition hover:bg-[#FEE2E2] dark:border-red-400/25 dark:bg-red-500/15 dark:text-red-200 dark:hover:bg-red-500/25 md:inline-flex"
             >
               <BookOpen size={15} />
-              Carreras y Planes 2027
+              Carreras y planes 2027
             </button>
           )}
           <a
@@ -627,12 +627,12 @@ function Registration({
           <strong className="text-[#111827] dark:text-zinc-100">
             {QUESTIONS.length} situaciones cotidianas reales
           </strong>{" "}
-          de la práctica docente y técnica para explorar afinidad con los{" "}
+          de la práctica docente y técnica para explorar tu afinidad con los{" "}
           <strong className="text-[#111827] dark:text-zinc-100">
-            3 Profesorados y 2 Tecnicaturas Superiores
+            3 Profesorados y las 2 Tecnicaturas Superiores
           </strong>{" "}
-          del <strong className="text-[#111827] dark:text-zinc-100">IES N.° 3</strong> (San
-          Salvador de Jujuy y Unidad de Extensión Susques).
+          del <strong className="text-[#111827] dark:text-zinc-100">IES N.° 3</strong> (Sede
+          Central y Unidad de Extensión Susques).
         </p>
 
         {/* Aviso oficial destacado de Preinscripción 2027 */}
@@ -652,9 +652,9 @@ function Registration({
               </span>
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Inscripción a 1.° año por <strong>Plataforma Nexo</strong> (Nota Múltiple N.°
-              48-DES-26 · Res. N.° 105-E-2026). Procedimiento detallado a confirmar por canales
-              oficiales del IES.
+              Preinscripción a 1.° año vía <strong>Plataforma Nexo</strong> (Nota Múltiple N.°
+              48-DES-26, del 09/12/2026 · Resolución N.° 105-E-2026). Procedimiento detallado a
+              confirmar por canales oficiales del IES N.° 3.
             </p>
           </div>
         </div>
@@ -679,10 +679,10 @@ function Registration({
             Sin respuestas correctas
           </span>
           <span className="rounded-full border border-zinc-200/90 bg-white/90 px-3 py-1.5 shadow-2xs dark:border-zinc-700/80 dark:bg-[#171A21]">
-            100% Anónimo y gratuito
+            100% anónimo y gratuito
           </span>
           <span className="rounded-full border border-zinc-200/90 bg-white/90 px-3 py-1.5 shadow-2xs dark:border-zinc-700/80 dark:bg-[#171A21]">
-            Informe PDF + Tarjeta compartible
+            Informe PDF + tarjeta compartible
           </span>
         </div>
 
@@ -693,7 +693,7 @@ function Registration({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#B91C1C]/30 bg-white px-5 py-3 font-display text-sm font-extrabold text-[#991B1B] shadow-xs transition hover:-translate-y-0.5 hover:border-[#B91C1C] hover:bg-[#FEF2F2] active:scale-[0.985] dark:border-red-400/35 dark:bg-[#171A21] dark:text-red-200 dark:hover:border-red-400/60 dark:hover:bg-[#232732]"
           >
             <BookOpen size={18} />
-            Explorar las 5 Carreras y Planes 2027
+            Explorá las 5 carreras y planes 2027
           </button>
           <button
             type="button"
@@ -701,7 +701,7 @@ function Registration({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-amber-300/80 bg-amber-50 px-4 py-3 font-display text-xs font-extrabold text-[#92400E] transition hover:bg-amber-100 active:scale-[0.985] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25 sm:text-sm"
           >
             <Info size={16} />
-            Ingreso Mayores de 25 años (Res. 114-SE-02)
+            Ingreso mayores de 25 años (Res. N.° 114-S.E.-2002)
           </button>
         </div>
 
@@ -1085,7 +1085,7 @@ function QuestionStep({
                 {question.prompt}
               </h1>
               <p className="mt-4 text-xs font-semibold leading-relaxed text-stone-100/90 sm:text-sm">
-                ¿Qué tanto te interesaría realizar o sostener esta tarea en tu futuro cursado o
+                ¿Cuánto te interesaría realizar o sostener esta actividad en tu futuro cursado o
                 trabajo?{" "}
                 <span className="hidden opacity-80 sm:inline">
                   (En PC podés presionar 1, 2, 3 o 4)
@@ -1109,7 +1109,7 @@ function QuestionStep({
                 </p>
                 <p className="mt-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Estamos procesando tu perfil sobre las 5 carreras del IES N.° 3 (Sede Central y
-                  Susques).
+                  Unidad de Extensión Susques).
                 </p>
               </div>
             </div>
@@ -1130,9 +1130,9 @@ function QuestionStep({
                     No se detectó señal vocacional suficiente
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-sm">
-                    Elegiste «No es para mí» en las {QUESTIONS.length} situaciones. Para recomendar
-                    una carrera del IES N.° 3 necesitamos al menos una actividad que despierte tu
-                    interés, o podés explorar libremente el catálogo de las 5 carreras.
+                    Elegiste "No es para mí" en las {QUESTIONS.length} situaciones. Para recomendarte
+                    una carrera del IES N.° 3 necesitamos que elijas al menos una situación que
+                    despierte tu interés, o podés explorar libremente el catálogo de las 5 carreras.
                   </p>
                   <div className="mt-3.5 flex flex-wrap gap-2.5">
                     <button
@@ -1485,7 +1485,7 @@ function ResultStep({
 
           <div className="ies-surface-subtle rounded-2xl p-4">
             <p className="mb-2 text-sm font-extrabold text-[#111827] dark:text-zinc-100">
-              ¿Qué harás al egresar?
+              ¿Qué vas a hacer al egresar?
             </p>
             <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
               {profile.graduateRole}
@@ -1745,6 +1745,11 @@ function ResultStep({
                       </dt>
                       <dd className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
                         {row.field}
+                        {row.occupationalNote && (
+                          <p className="mt-1.5 text-[11px] font-semibold leading-snug text-[#B45309] dark:text-amber-300">
+                            {row.occupationalNote}
+                          </p>
+                        )}
                       </dd>
                     </div>
                   </dl>
@@ -1857,6 +1862,11 @@ function ResultStep({
                       </td>
                       <td className="border-b border-zinc-200/70 px-2.5 py-4 leading-relaxed dark:border-zinc-800">
                         <p className="break-words">{row.field}</p>
+                        {row.occupationalNote && (
+                          <p className="mt-1.5 text-[11px] font-semibold leading-snug text-[#B45309] dark:text-amber-300">
+                            {row.occupationalNote}
+                          </p>
+                        )}
                       </td>
                       <td className="border-b border-zinc-200/70 px-2.5 py-4 dark:border-zinc-800">
                         {fullProg && (
@@ -2025,7 +2035,7 @@ const SocialResultCard = React.forwardRef<
             IES N.° 3 · ESCUELA NORMAL JUAN IGNACIO GORRITI
           </p>
           <p className="mt-1 text-3xl font-bold text-white">
-            Oferta Académica 2027 · San Salvador de Jujuy y Susques
+            Oferta Académica 2027 · Sede Central y Unidad de Extensión Susques
           </p>
         </div>
       </div>

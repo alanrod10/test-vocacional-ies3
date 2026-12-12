@@ -16,7 +16,7 @@ export function InstitutionalFooter() {
             />
           </span>
           <span className="text-xs font-black tracking-wider text-amber-200 uppercase">
-            IES N.° 3 «Escuela Normal Juan Ignacio Gorriti» · San Salvador de Jujuy y Susques
+            IES N.° 3 "Escuela Normal Juan Ignacio Gorriti" · Sede Central y Unidad de Extensión Susques
           </span>
         </div>
 

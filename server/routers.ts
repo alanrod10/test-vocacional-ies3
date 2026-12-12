@@ -65,7 +65,7 @@ const strictSelectionsRecordSchema = z
       if (candidate === undefined) {
         ctx.addIssue({
           code: "custom",
-          message: `Falta la respuesta para la actividad ${question.id}.`,
+          message: `Falta la respuesta para la situación ${question.id}.`,
         });
         return z.NEVER;
       }
@@ -73,7 +73,7 @@ const strictSelectionsRecordSchema = z
       if (!parsedOption.success) {
         ctx.addIssue({
           code: "custom",
-          message: `Valor de opción inválido para la actividad ${question.id}.`,
+          message: `Valor de opción inválido para la situación ${question.id}.`,
         });
         return z.NEVER;
       }
@@ -143,7 +143,7 @@ function enforceAdminRateLimit(request: Parameters<typeof clientKey>[0], action:
   const key = `${action}:${clientKey(request)}`;
   const now = Date.now();
   const attempts = (adminAttempts.get(key) ?? []).filter((timestamp) => now - timestamp < ADMIN_ATTEMPT_WINDOW_MS);
-  if (attempts.length >= ADMIN_ATTEMPT_LIMIT) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Demasiados intentos. Esperá unos minutos antes de volver a intentar." });
+  if (attempts.length >= ADMIN_ATTEMPT_LIMIT) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Se superó el límite de intentos permitidos. Aguarde unos minutos antes de reintentar." });
   attempts.push(now);
   adminAttempts.set(key, attempts);
 }
@@ -424,7 +424,7 @@ export const appRouter = router({
 
   adminAuth: router({
     login: publicProcedure
-      .input(z.object({ username: z.string().trim().min(1, "El usuario es obligatorio"), password: z.string().min(1, "La contraseña es obligatoria") }))
+      .input(z.object({ username: z.string().trim().min(1, "El usuario es obligatorio."), password: z.string().min(1, "La contraseña es obligatoria.") }))
       .mutation(async ({ input, ctx }) => {
         enforceAdminRateLimit(ctx.req, "admin_login");
         await ensureInitialAdminSeeded();
@@ -476,7 +476,7 @@ export const appRouter = router({
       if (!hasScorableSignal(normalizedSelections)) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: "Para calcular una afinidad, elegí al menos una actividad que te represente.",
+          message: "Para calcular tu afinidad vocacional, elegí al menos una situación que despierte tu interés.",
         });
       }
       const scores = scoreSelections(normalizedSelections);
@@ -578,7 +578,7 @@ export const appRouter = router({
         }
         const backup = verifyBackupReceipt(input.backupReceipt);
         if (!backup) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Antes de reiniciar necesitás descargar una copia reciente del CSV." });
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Antes de reiniciar las métricas es obligatorio descargar una copia de seguridad reciente en CSV." });
         }
         const deleted = await deleteAllVocationalAssessments();
         await recordVocationalAdminAction("reset", "success", { deleted, backupRecordCount: backup.recordCount }, ctx.clientIp, actor);

@@ -136,10 +136,16 @@ export function SedeBadge({
   const compactLabel =
     sedeLabel ??
     (sede === "Sede Central"
-      ? "Sede Central (S. S. de Jujuy)"
+      ? size === "xs"
+        ? "Sede Central"
+        : "Sede Central (San Salvador de Jujuy)"
       : sede === "Unidad de Extensión Susques"
-      ? "Extensión Susques"
-      : "Sede Central y Ext. Susques");
+      ? size === "xs"
+        ? "Extensión Susques"
+        : "Unidad de Extensión Susques"
+      : size === "xs"
+      ? "Sede Central y Extensión Susques"
+      : "Sede Central y Unidad de Extensión Susques");
 
   return (
     <span
@@ -191,10 +197,10 @@ export function CurriculumTabs({
   }
 
   const years = [
-    { key: "year1" as const, label: "1.º Año", items: curriculum.year1 },
-    { key: "year2" as const, label: "2.º Año", items: curriculum.year2 },
-    { key: "year3" as const, label: "3.º Año", items: curriculum.year3 },
-    { key: "year4" as const, label: "4.º Año", items: curriculum.year4 },
+    { key: "year1" as const, label: "1.° año", items: curriculum.year1 },
+    { key: "year2" as const, label: "2.° año", items: curriculum.year2 },
+    { key: "year3" as const, label: "3.° año", items: curriculum.year3 },
+    { key: "year4" as const, label: "4.° año", items: curriculum.year4 },
   ].filter((yr) => yr.items.length > 0);
 
   const currentItems = curriculum[activeYear] ?? [];
@@ -205,7 +211,7 @@ export function CurriculumTabs({
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
         <div>
           <p className="font-display text-sm font-extrabold text-[#111827] dark:text-zinc-100">
-            Plan de Estudios Oficial ({totalUnits} unidades curriculares)
+            Plan de estudios oficial ({totalUnits} unidades curriculares)
           </p>
           {curriculum.totalUnitsLabel && (
             <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
@@ -742,7 +748,7 @@ export function OfertaEducativa2027Section({
                 className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-white px-3.5 py-2 font-display text-xs font-black text-[#7F1D1D] shadow-xs transition hover:bg-amber-50 active:scale-[0.985]"
               >
                 <ClipboardCheck size={15} />
-                Requisitos 2027
+                Requisitos de ingreso
               </button>
               <button
                 type="button"
@@ -770,7 +776,7 @@ export function OfertaEducativa2027Section({
             }`}
           >
             <BookOpen size={16} />
-            5 Carreras y Planes
+            5 carreras y planes
           </button>
           <button
             type="button"
@@ -782,7 +788,7 @@ export function OfertaEducativa2027Section({
             }`}
           >
             <ClipboardCheck size={16} />
-            Inscripción 2027 y Mayores de 25
+            Inscripción 2027 y mayores de 25
           </button>
           <button
             type="button"
@@ -794,7 +800,7 @@ export function OfertaEducativa2027Section({
             }`}
           >
             <Building2 size={16} />
-            Institución y Autoridades
+            Institución y autoridades
           </button>
         </div>
 
@@ -805,7 +811,7 @@ export function OfertaEducativa2027Section({
             className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#B91C1C]/25 bg-[#FEF2F2] px-4 py-2 text-xs font-extrabold text-[#991B1B] transition hover:bg-[#FEE2E2] dark:border-red-400/25 dark:bg-red-500/15 dark:text-red-300 dark:hover:bg-red-500/25 sm:text-sm"
           >
             <Sparkles size={15} />
-            ¿No sabés cuál elegir? Hacé el test en 3 min
+            ¿No sabés cuál elegir? Hacé el test en 2 a 3 minutos
           </button>
         )}
       </div>
@@ -972,7 +978,7 @@ export function OfertaEducativa2027Section({
 
                       {prog.sedeNote && (
                         <p className="mt-2.5 rounded-lg border border-amber-200/80 bg-amber-50/75 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-200">
-                          {prog.sedeNote}
+                          {prog.sedeNote}.
                         </p>
                       )}
 
@@ -1008,8 +1014,8 @@ export function OfertaEducativa2027Section({
                       >
                         <BookOpen size={15} />
                         {prog.planStatus === "completo"
-                          ? "Ver Plan de Estudios (1.° a 4.° Año)"
-                          : "Ver Ficha de la Tecnicatura"}
+                          ? "Ver plan de estudios (1.° a 4.° año)"
+                          : "Ver ficha de la tecnicatura"}
                       </button>
                     </div>
                   </motion.article>
@@ -1084,7 +1090,7 @@ export function OfertaEducativa2027Section({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="font-display text-lg font-black text-[#111827] dark:text-zinc-100 sm:text-xl">
-                  Requisitos de Ingreso
+                  Requisitos de ingreso
                 </h3>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#B45309] dark:text-amber-300">
                   <AlertCircle size={14} /> {INSTITUTIONAL_INFO.requisitosIngreso.avisoReferencia}
@@ -1172,7 +1178,7 @@ export function OfertaEducativa2027Section({
               <div className="mb-4 flex items-center gap-2.5">
                 <Users className="text-[#991B1B] dark:text-red-400" size={20} />
                 <h3 className="font-display text-lg font-black text-[#111827] dark:text-zinc-100">
-                  Autoridades Institucionales (Referencia)
+                  Autoridades institucionales
                 </h3>
               </div>
               <ul className="space-y-2.5">

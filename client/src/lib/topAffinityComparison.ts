@@ -26,6 +26,7 @@ export type TopAffinityRow = {
   planStatus: PlanStatus;
   planPendingMessage?: string;
   field: string;
+  occupationalNote?: string;
   duration: string;
   curriculum: ProgramCurriculum;
 };
@@ -54,6 +55,7 @@ export function buildTopAffinityComparison(topThree: TopAffinityInput[]): TopAff
         planStatus: profile.planStatus,
         planPendingMessage: profile.planPendingMessage,
         field: profile.field,
+        occupationalNote: profile.occupationalNote,
         duration: profile.duration,
         curriculum: profile.curriculum,
       },

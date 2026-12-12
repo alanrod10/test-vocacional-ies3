@@ -260,7 +260,7 @@ describe("motor vocacional — IES N.° 3 Oferta Académica 2027 (5 carreras · 
         age: 35,
         sex: "Femenino",
         locality: "Departamento Susques",
-        educationStatus: "Mayor de 25 años sin secundario completo (Res. 114-SE-02)",
+        educationStatus: "Mayor de 25 años sin secundario completo (Res. N.° 114-S.E.-2002)",
         studyIntent: "Explorar la Oferta Académica 2027 del IES N.° 3",
         dataConsent: true,
         resultProgram: mant.name,

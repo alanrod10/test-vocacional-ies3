@@ -46,8 +46,8 @@ describe("informe PDF vocacional — IES N.° 3 (Ciclo 2027)", () => {
     expect(allCalls.some((c) => c.includes("Sede Central"))).toBe(true);
     expect(allCalls.some((c) => c.includes("Unidad de Extensión Susques"))).toBe(true);
     expect(allCalls.some((c) => c.includes("Afinidad Alta"))).toBe(true);
-    expect(allCalls.some((c) => c.includes("1.er Año: Pedagogía"))).toBe(true);
-    expect(allCalls.some((c) => c.includes("4.to Año:") && c.includes("Residencia Pedagógica"))).toBe(
+    expect(allCalls.some((c) => c.includes("1.° año: Pedagogía"))).toBe(true);
+    expect(allCalls.some((c) => c.includes("4.° año:") && c.includes("Residencia Pedagógica"))).toBe(
       true
     );
     expect(allCalls.some((c) => c.includes("Independencia N.° 755"))).toBe(true);
@@ -55,9 +55,15 @@ describe("informe PDF vocacional — IES N.° 3 (Ciclo 2027)", () => {
     expect(allCalls.some((c) => c.includes("Plataforma Nexo"))).toBe(true);
     expect(allCalls.some((c) => c.includes("Del 14 al 29 de diciembre"))).toBe(true);
     expect(allCalls.some((c) => c.includes("Alan Bustamante"))).toBe(true);
-    expect(allCalls.some((c) => c.includes("Prototipo de colaboración académica — IES N.° 3"))).toBe(
+    expect(allCalls.some((c) => c.includes("Prototipo de colaboración académica - IES N.° 3"))).toBe(
       true
     );
+
+    const flatTexts = mocks.text.mock.calls.flatMap((call) =>
+      Array.isArray(call[0]) ? call[0] : [String(call[0])]
+    );
+    expect(flatTexts.every((line) => /^[\u0020-\u00FF]*$/.test(line))).toBe(true);
+    expect(flatTexts.some((line) => /[\u00AB\u00BB]/.test(line))).toBe(false);
 
     // Ningún texto debe exponer puntajes crudos "/100"
     expect(allCalls.some((c) => c.includes("/100"))).toBe(false);

@@ -16,7 +16,7 @@ export default function AdminLogin() {
   const meQuery = trpc.adminAuth.me.useQuery();
   const loginMutation = trpc.adminAuth.login.useMutation({
     onSuccess: async (data) => {
-      toast.success(`Bienvenido, ${data.user.username} (${data.user.role})`);
+      toast.success(`Sesión iniciada correctamente: ${data.user.username} (${data.user.role}).`);
       await utils.adminAuth.me.invalidate();
       setLocation("/admin");
     },
@@ -39,7 +39,7 @@ export default function AdminLogin() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || !password) {
-      toast.error("Por favor completá todos los campos.");
+      toast.error("Es obligatorio completar usuario y contraseña.");
       return;
     }
     loginMutation.mutate({ username: username.trim(), password });
@@ -54,7 +54,7 @@ export default function AdminLogin() {
             onClick={() => setLocation("/")}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-extrabold text-zinc-600 transition hover:bg-zinc-100 hover:text-[#111827] dark:text-zinc-300 dark:hover:bg-[#1F242F] dark:hover:text-white"
           >
-            <ArrowLeft size={15} /> Volver al Test Vocacional
+            <ArrowLeft size={15} /> Volver al test vocacional
           </button>
           <ThemeToggle />
         </div>
@@ -104,7 +104,7 @@ export default function AdminLogin() {
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="ej. admin"
+                    placeholder="Ej.: admin"
                     className="ies-input w-full rounded-xl py-3 pl-11 pr-4 text-sm font-bold outline-none"
                   />
                 </div>
@@ -146,7 +146,7 @@ export default function AdminLogin() {
                     Iniciando sesión…
                   </>
                 ) : (
-                  "Ingresar al Panel"
+                  "Ingresar al panel"
                 )}
               </button>
             </form>
@@ -157,7 +157,7 @@ export default function AdminLogin() {
                 onClick={() => setLocation("/")}
                 className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 text-xs font-bold text-zinc-500 transition hover:text-[#991B1B] dark:text-zinc-400 dark:hover:text-amber-300"
               >
-                <ArrowLeft size={14} /> Volver al Test Vocacional
+                <ArrowLeft size={14} /> Volver al test vocacional
               </button>
             </div>
           </div>

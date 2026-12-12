@@ -23,7 +23,7 @@ export default function NotFound() {
             <span className="inline-grid h-10 w-10 place-items-center rounded-xl border border-red-200/80 bg-white p-1 shadow-xs dark:border-zinc-700 dark:bg-white/95">
               <img
                 src={INSTITUTIONAL_INFO.logoUrl}
-                alt="IES N.° 3 Jujuy"
+                alt="Escudo oficial IES N.° 3"
                 className="h-full w-full object-contain"
               />
             </span>
@@ -52,7 +52,7 @@ export default function NotFound() {
 
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             La dirección que buscás no existe o fue movida. Podés volver al inicio de la Plataforma
-            de Orientación Vocacional del IES N.° 3.
+            de Orientación Vocacional y Oferta Académica 2027 del IES N.° 3.
           </p>
 
           <div

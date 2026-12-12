@@ -54,10 +54,10 @@ pnpm build               # Compila SPA (dist/public) y servidor Express (dist/in
 - **Unidad de Extensión:** Unidad de Extensión Susques (Departamento Susques, Jujuy)
 - **Teléfono:** `0388-4235391` · **Correo:** `iesn3normaljujuy@gmail.com`
 - **Sitio Web Oficial:** [https://ifdc3-juj.infd.edu.ar/sitio/](https://ifdc3-juj.infd.edu.ar/sitio/)
-- **Preinscripción 2027:** Del 14 al 29 de diciembre vía Plataforma Nexo (Nota Múltiple N.° 48-DES-26 · Res. N.° 105-E-2026)
+- **Preinscripción 2027:** Del 14 al 29 de diciembre vía Plataforma Nexo (Nota Múltiple N.° 48-DES-26, del 09/12/2026 · Resolución N.° 105-E-2026)
 
 ---
 
 ## Autoría
 
-**Desarrollo:** [Alan Bustamante](https://www.linkedin.com/in/alan-rodrigo-bustamante-52886b364/) — *Prototipo de colaboración académica — IES N.° 3*.
+**Desarrollo:** [Alan Bustamante](https://www.linkedin.com/in/alan-rodrigo-bustamante-52886b364/) — *Prototipo de colaboración académica - IES N.° 3*.

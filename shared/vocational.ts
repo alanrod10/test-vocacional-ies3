@@ -11,7 +11,7 @@ export type SedeFilter = "ALL" | "Sede Central" | "Unidad de Extensión Susques"
 
 export const SEDE_FILTERS: readonly { id: SedeFilter; label: string; shortLabel: string }[] = [
   { id: "ALL", label: "Todas las sedes", shortLabel: "Todas" },
-  { id: "Sede Central", label: "Sede Central (S. S. de Jujuy)", shortLabel: "Sede Central" },
+  { id: "Sede Central", label: "Sede Central (San Salvador de Jujuy)", shortLabel: "Sede Central" },
   {
     id: "Unidad de Extensión Susques",
     label: "Unidad de Extensión Susques",
@@ -165,7 +165,8 @@ export function getAreaMeta(area: string) {
 
 export const INSTITUTIONAL_INFO = {
   fullName: 'Instituto de Educación Superior N.° 3 "Escuela Normal Juan Ignacio Gorriti"',
-  shortName: "IES N.° 3 · La Normal (Jujuy)",
+  brandName: "IES N.° 3 · Escuela Normal Juan Ignacio Gorriti",
+  shortName: "IES N.° 3 · La Normal",
   dependency: "Dirección de Educación Superior · Ministerio de Educación de la Provincia de Jujuy",
   logoUrl: "/escudo-ies3.png",
   localidadSedeCentral: "San Salvador de Jujuy, Jujuy, Argentina",
@@ -180,8 +181,8 @@ export const INSTITUTIONAL_INFO = {
   website: "https://ifdc3-juj.infd.edu.ar/sitio/",
   websiteLabel: "ifdc3-juj.infd.edu.ar/sitio",
   horarioInstituto:
-    "Lunes a Viernes · Turno Mañana 7:15 a 12:20 hs · Turno Tarde 13:30 a 18:30 hs",
-  horarioSecretaria: "Mañana 8:30 a 12:00 hs · Tarde 14:00 a 17:30 hs",
+    "Lunes a viernes · Turno Mañana: 7:15 a 12:20 hs · Turno Tarde: 13:30 a 18:30 hs",
+  horarioSecretaria: "Mañana: 8:30 a 12:00 hs · Tarde: 14:00 a 17:30 hs",
   autoridades: [
     { role: "Rectora", name: "Prof. Mercedes Marcela Aramayo" },
     { role: "Vicerrectores", name: "Lic. Ramón Yurquina · Prof. Orlando Omar Calapiña" },
@@ -191,11 +192,11 @@ export const INSTITUTIONAL_INFO = {
     titulo: "Preinscripción Ciclo 2027",
     periodo: "Del 14 al 29 de diciembre",
     normativa:
-      "Nota Múltiple N.° 48-DES-26 (09/12/2026) · Calendario Escolar aprobado por Resolución N.° 105-E-2026",
+      "Nota Múltiple N.° 48-DES-26, del 09/12/2026 · Calendario Escolar aprobado por Resolución N.° 105-E-2026",
     modalidad:
-      "Por Plataforma Nexo (para Institutos de gestión estatal; procedimiento detallado a confirmar por canales oficiales del IES).",
+      "Vía Plataforma Nexo (para Institutos de Educación Superior de gestión estatal; procedimiento detallado a confirmar por canales oficiales del IES N.° 3).",
     inscripcionDefinitiva:
-      "En Secretaría Académica según calendario académico vigente (completando matrícula anual).",
+      "En Secretaría Académica, según calendario académico vigente (completando matrícula anual).",
   },
   requisitosIngreso: {
     avisoReferencia:
@@ -204,13 +205,13 @@ export const INSTITUTIONAL_INFO = {
       "Aprobar la instancia de ambientación (sujeta a la cantidad de inscriptos).",
       "Presentar toda la documentación en un folio.",
       "Formulario de preinscripción completo.",
-      "Fotocopia del Título secundario autenticado por la institución que lo otorgó o constancia de Título en trámite (original).",
-      "Testimonio o Partida de Nacimiento actualizado.",
+      "Fotocopia del título secundario autenticada por la institución que lo otorgó o constancia de título en trámite (original).",
+      "Testimonio o partida de nacimiento actualizada.",
       "Fotocopia de DNI y 2 fotos tipo carnet.",
-      "Planilla Prontuarial (original y fotocopia).",
+      "Planilla prontuarial (original y fotocopia).",
     ],
     especificosDocente:
-      "Para Formación Docente (verificar requisitos específicos para Tecnicaturas en Secretaría Académica): Carnet Sanitario para docente o carnet común + Certificado de Aptitud Fonoaudiológico + Certificados de aptitud Psicológico, Odontológico y Oftalmológico.",
+      "Para Formación Docente (consultá en Secretaría Académica los requisitos específicos para Tecnicaturas Superiores): carnet sanitario para docente o carnet común, Certificado de Aptitud Fonoaudiológico y Certificados de Aptitud Psicológico, Odontológico y Oftalmológico.",
   },
   ingresoMayores25: {
     titulo: "Ingreso para Mayores de 25 años sin secundario completo",
@@ -224,17 +225,17 @@ export const INSTITUTIONAL_INFO = {
     ],
     documentacionOrientativa: [
       "Nota dirigida a la Rectora solicitando inscripción según Res. N.° 114-S.E.-2002.",
-      "Original y fotocopia del Certificado de Estudios Primarios completos (requisito excluyente).",
+      "Original y fotocopia del certificado de estudios primarios completos (requisito excluyente).",
       "Fotocopias del DNI.",
       "Constancias de antecedentes laborales y/o preparación vinculada.",
     ],
     cronogramaAviso:
-      "Consultar cronograma anual vigente en Secretaría Académica (Independencia N.° 755 · Mañana 8:30 a 12:00 hs · Tarde 14:00 a 17:30 hs).",
+      "Consultá el cronograma anual vigente en Secretaría Académica (Independencia N.° 755 · Mañana: 8:30 a 12:00 hs · Tarde: 14:00 a 17:30 hs).",
   },
   developerCredit: {
     name: "Alan Bustamante",
     linkedinUrl: "https://www.linkedin.com/in/alan-rodrigo-bustamante-52886b364/",
-    projectLabel: "Prototipo de colaboración académica — IES N.° 3",
+    projectLabel: "Prototipo de colaboración académica - IES N.° 3",
   },
 } as const;
 
@@ -332,20 +333,20 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     summary:
       "Forma docentes especializados en la primera infancia para jardines maternales (bebés desde los 45 días) y salas de nivel inicial, articulando pedagogía, psicología infantil, juego y lenguajes artísticos.",
     realityCheck:
-      "Implica trabajar frente a salas de 20 a 30 niños y niñas (incluyendo infancias con discapacidad y contextos familiares diversos) y en jardín maternal con bebés desde los 45 días. Los dos primeros años tienen una base fuerte en pedagogía, psicología y fundamentos educativos antes de intensificar didácticas específicas como Matemática (3.° año).",
+      "Implica trabajar frente a salas de 20 a 30 niños y niñas (incluyendo infancias con discapacidad y contextos familiares diversos) y en jardín maternal con bebés desde los 45 días. Los dos primeros años brindan una base sólida en pedagogía, psicología y juego con prácticas progresivas antes de intensificar las didácticas específicas como Matemática (3.° año).",
     professionalProfile:
       "El Profesorado de Educación Inicial prepara docentes para acompañar el desarrollo integral, el juego, el cuidado y los primeros aprendizajes desde los 45 días hasta los 5 años. Combina una formación sólida en fundamentos pedagógicos y psicológicos durante los primeros años con didácticas específicas, lenguajes expresivos (corporal, musical, plástico visual y teatral) y prácticas progresivas desde 1.° año hasta la Residencia Pedagógica en 4.° año.",
     graduateRole:
       "Planifica, coordina y evalúa propuestas pedagógicas, lúdicas y de cuidado para salas de nivel inicial y jardines maternales en diálogo permanente con las familias y equipos institucionales.",
     tasks: [
-      "Coordinar rutinas, juegos, límites y propuestas didácticas frente a salas de 20 a 30 niños y niñas, integrando infancias con discapacidad y distintas necesidades de apoyo.",
+      "Coordinar rutinas, propuestas lúdicas y acuerdos de convivencia en salas de 20 a 30 niños y niñas, acompañando la inclusión de infancias con discapacidad y apoyos específicos.",
       "Acompañar la estimulación temprana, el cuidado y los aprendizajes cotidianos en jardines maternales desde los 45 días, sosteniendo comunicación diaria con las familias.",
       "Diseñar proyectos educativos que integren juego, alfabetización inicial, ciencias, matemática y lenguajes artísticos desde una perspectiva inclusiva.",
     ],
     occupationalField:
       "Jardines maternales (desde 45 días), salas de nivel inicial de gestión estatal y privada, espacios socioeducativos y proyectos de primera infancia.",
     occupationalNote:
-      "El ingreso a cargos docentes en el sistema educativo público se rige por Junta de Clasificación; los ámbitos específicos quedan sujetos a validación institucional.",
+      "El acceso a cargos docentes en el sistema educativo público se gestiona a través de Junta de Clasificación, conforme a las incumbencias del título y a la normativa ministerial e institucional vigente.",
     coreSubjects: [
       "Sujeto de la Educación Inicial",
       "Educación Maternal",
@@ -354,7 +355,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     ],
     planStatus: "completo",
     curriculum: {
-      totalUnitsLabel: "31 unidades curriculares (1.° a 4.° Año)",
+      totalUnitsLabel: "31 unidades curriculares (1.° a 4.° año)",
       year1: [
         "Pedagogía",
         "Psicología Educacional",
@@ -412,7 +413,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     summary:
       "Forma docentes de nivel primario con orientación en Educación Permanente de Jóvenes y Adultos, preparados para acompañar procesos de alfabetización y terminalidad educativa en trayectorias diversas.",
     realityCheck:
-      "Formación docente para nivel primario con especialización en jóvenes y adultos que retoman o inician su escolaridad, adaptando propuestas de alfabetización y enseñanza a trayectorias de vida, horarios laborales y contextos sociales diversos.",
+      "Se cursa en Turno Mañana en Sede Central. Forma docentes de nivel primario especializados en la modalidad de Jóvenes y Adultos (EPJA), preparados para alfabetizar y acompañar la terminalidad primaria en trayectorias educativas discontinuas y contextos laborales diversos.",
     professionalProfile:
       "El Profesorado de Educación Primaria con Orientación en EPJA brinda una formación integral en didácticas de Lengua, Matemática, Ciencias Sociales y Ciencias Naturales, articulada con fundamentos y metodologías específicas para el trabajo con personas jóvenes y adultas. El recorrido de 4 años incluye prácticas docentes progresivas desde 1.° año hasta la Residencia Pedagógica.",
     graduateRole:
@@ -425,7 +426,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     occupationalField:
       "Escuelas primarias comunes y modalidades de Educación Permanente de Jóvenes y Adultos (escuelas nocturnas, centros de alfabetización, programas educativos comunitarios y de gestión estatal o privada).",
     occupationalNote:
-      "El ingreso a cargos docentes en el sistema educativo público se rige por Junta de Clasificación; los ámbitos específicos quedan sujetos a validación institucional.",
+      "El acceso a cargos docentes en el sistema educativo público se gestiona a través de Junta de Clasificación, conforme a las incumbencias del título y a la normativa ministerial e institucional vigente.",
     coreSubjects: [
       "Fundamentos y Problemáticas de la Educación Permanente de Jóvenes y Adultos",
       "Enseñanza de la Educación Permanente de Jóvenes y Adultos",
@@ -434,7 +435,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     ],
     planStatus: "completo",
     curriculum: {
-      totalUnitsLabel: "35 unidades curriculares (1.° a 4.° Año)",
+      totalUnitsLabel: "35 unidades curriculares (1.° a 4.° año)",
       year1: [
         "Pedagogía",
         "Psicología Educacional",
@@ -496,7 +497,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     summary:
       "Forma docentes de nivel primario con orientación en Educación Intercultural Bilingüe, enfocados en el diálogo entre culturas, identidades, lenguas originarias y saberes territoriales.",
     realityCheck:
-      "Formación docente para nivel primario con foco en el diálogo intercultural, el respeto por identidades y lenguas originarias y el trabajo pedagógico en escuelas urbanas, rurales y comunitarias con realidades socioeconómicas diversas.",
+      "Se cursa en Turno Tarde en Sede Central. Forma docentes de nivel primario especializados en Educación Intercultural Bilingüe (EIB), enfocados en el diálogo entre culturas, la valorización de lenguas originarias y la enseñanza contextualizada en escuelas urbanas, rurales y comunitarias.",
     professionalProfile:
       "El Profesorado de Educación Primaria con Orientación en EIB integra el currículo completo de la formación docente primaria con herramientas teóricas y didácticas para enseñar desde la diversidad lingüística y cultural de Jujuy y la región. Incluye formación en las didácticas disciplinares, lenguajes artísticos y prácticas continuas hasta la Residencia Pedagógica de 4.° año.",
     graduateRole:
@@ -509,7 +510,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     occupationalField:
       "Escuelas primarias de gestión estatal y privada, instituciones con modalidad Educación Intercultural Bilingüe, escuelas rurales y proyectos educativos en comunidades.",
     occupationalNote:
-      "El ingreso a cargos docentes en el sistema educativo público se rige por Junta de Clasificación; los ámbitos específicos quedan sujetos a validación institucional.",
+      "El acceso a cargos docentes en el sistema educativo público se gestiona a través de Junta de Clasificación, conforme a las incumbencias del título y a la normativa ministerial e institucional vigente.",
     coreSubjects: [
       "Fundamentos y Problemáticas de la Educación Intercultural Bilingüe",
       "Enseñanza de la Educación Intercultural Bilingüe",
@@ -518,7 +519,7 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     ],
     planStatus: "completo",
     curriculum: {
-      totalUnitsLabel: "35 unidades curriculares (1.° a 4.° Año)",
+      totalUnitsLabel: "35 unidades curriculares (1.° a 4.° año)",
       year1: [
         "Pedagogía",
         "Psicología Educacional",
@@ -572,20 +573,20 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     area: "Formación Técnica",
     sede: "Sede Central y Unidad de Extensión Susques",
     sedeLabel: "Sede Central y Unidad de Extensión Susques",
-    sedeNote: "Confirmar sede y cupo de cursado 2027 en Secretaría Académica",
+    sedeNote: "Sede, turno y cupo 2027 a confirmar en Secretaría Académica",
     turno: "A confirmar",
-    turnoDetalle: "Consultar turno y sede habilitada 2027 en Secretaría Académica",
-    duration: "3 años (a confirmar con Diseño Curricular)",
+    turnoDetalle: "Sede, turno y cupo 2027 a confirmar en Secretaría Académica",
+    duration: "3 años (a confirmar según Diseño Curricular vigente)",
     resolution: "Res. N.° 4658-E-17",
     interests: V({ I: 5, R: 4, C: 4, E: 1 }),
     summary:
       "Formación técnico-científica en análisis químico de laboratorio y monitoreo de campo para procesos mineros, control de calidad y cuidado ambiental sustentable.",
     realityCheck:
-      "Trabajo técnico-científico en laboratorio y en campo: toma y preparación de muestras de minerales, agua y suelos, ensayos físico-químicos, control de calidad de procesos mineros y monitoreo ambiental bajo estándares de seguridad y sustentabilidad.",
+      "Trabajo técnico-científico en laboratorio y en campo: toma y preparación de muestras de minerales, agua y suelos, ensayos fisicoquímicos, control de calidad de procesos mineros y monitoreo ambiental bajo estándares de seguridad y sustentabilidad.",
     professionalProfile:
-      "La Tecnicatura Superior en Química Minera Sustentable prepara técnicos capaces de operar instrumental de laboratorio, ejecutar muestreos de minerales, agua y suelos, controlar variables físico-químicas en procesos mineros y elaborar registros técnicos confiables cumpliendo normas ambientales y de seguridad.",
+      "La Tecnicatura Superior en Química Minera Sustentable prepara técnicos capaces de operar instrumental de laboratorio, ejecutar muestreos de minerales, agua y suelos, controlar variables fisicoquímicas en procesos mineros y elaborar registros técnicos confiables cumpliendo normas ambientales y de seguridad.",
     graduateRole:
-      "Realiza ensayos físico-químicos, calibración de instrumentos, control de calidad y monitoreo ambiental en laboratorios y proyectos mineros bajo criterios de sustentabilidad y seguridad.",
+      "Realiza ensayos fisicoquímicos, calibración de instrumentos, control de calidad y monitoreo ambiental en laboratorios y proyectos mineros bajo criterios de sustentabilidad y seguridad.",
     tasks: [
       "Tomar, preparar y analizar muestras de agua, suelos y minerales aplicando protocolos estrictos de medición y seguridad.",
       "Controlar parámetros químicos en procesos mineros e interpretar resultados para verificar estándares ambientales y de sustentabilidad.",
@@ -613,14 +614,14 @@ export const PROGRAM_CATALOG: ProgramDefinition[] = [
     sede: "Unidad de Extensión Susques",
     sedeLabel: "Unidad de Extensión Susques",
     turno: "A confirmar",
-    turnoDetalle: "Consultar horario de cursado en Unidad de Extensión Susques / Secretaría Académica",
-    duration: "3 años (a confirmar con Diseño Curricular)",
+    turnoDetalle: "Horario y turno 2027 a confirmar en Unidad de Extensión Susques o Secretaría Académica",
+    duration: "3 años (a confirmar según Diseño Curricular vigente)",
     resolution: "Res. N.° 7556-E-25",
     interests: V({ R: 5, I: 3, C: 4, E: 2 }),
     summary:
       "Forma técnicos orientados al diagnóstico, mantenimiento preventivo y correctivo de maquinaria, instalaciones electromecánicas y sistemas productivos con foco en seguridad industrial.",
     realityCheck:
-      "Es el sostén operativo de cualquier proceso productivo: diagnóstico de fallas, mantenimiento preventivo y correctivo de equipos mecánicos, eléctricos e instalaciones industriales, interpretación de manuales/planos técnicos y cumplimiento de normas de seguridad laboral para evitar paradas de planta.",
+      "Es el sostén operativo de cualquier proceso productivo: diagnóstico de fallas, mantenimiento preventivo y correctivo de equipos mecánicos, eléctricos e instalaciones industriales, interpretación de planos y manuales técnicos, y cumplimiento de normas de seguridad laboral para evitar paradas de planta.",
     professionalProfile:
       "La Tecnicatura Superior en Mantenimiento Industrial capacita técnicos para planificar y ejecutar rutinas preventivas, diagnosticar averías mediante planos y manuales técnicos, coordinar repuestos y asegurar la continuidad segura de plantas productivas, mineras e instalaciones electromecánicas.",
     graduateRole:
@@ -829,7 +830,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-epja",
     "practice",
     "🧩",
-    "Coordinar juegos, rutinas y límites frente a una sala de 25 niños y niñas de 4 años, integrando a chicos con discapacidad o distintas necesidades de apoyo.",
+    "Coordinar juegos, rutinas y acuerdos de convivencia en una sala de 20 a 30 niños y niñas de 4 años, acompañando la inclusión de infancias con discapacidad o apoyos específicos.",
     { S: 4, A: 2 }
   ),
   makeScenarioQuestion(
@@ -839,7 +840,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-mantenimiento-industrial",
     "practice",
     "🧪",
-    "Tomar muestras de agua, suelo o minerales y realizar análisis físico-químicos en laboratorio siguiendo protocolos estrictos de medición y seguridad.",
+    "Tomar muestras de agua, suelo o minerales y realizar análisis fisicoquímicos en laboratorio siguiendo protocolos estrictos de medición y seguridad.",
     { I: 3, R: 2, C: 1 }
   ),
   makeScenarioQuestion(
@@ -849,7 +850,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-eib",
     "practice",
     "📖",
-    "Planificar clases de lectura, escritura y matemática práctica para personas jóvenes y adultas que retoman la escuela primaria después de trabajar.",
+    "Planificar clases de lectura, escritura y matemática aplicada para personas jóvenes y adultas que retoman sus estudios primarios fuera de su horario laboral.",
     { S: 4, C: 2 }
   ),
   makeScenarioQuestion(
@@ -869,7 +870,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "practice",
     "🌎",
-    "Diseñar clases de nivel primario en escuelas rurales o comunitarias respetando la identidad cultural, las tradiciones y la lengua de las familias del lugar.",
+    "Diseñar clases de nivel primario en escuelas urbanas, rurales o comunitarias integrando la identidad cultural, los saberes locales y las lenguas originarias de las familias.",
     { S: 4, A: 1, E: 1 }
   ),
 
@@ -901,7 +902,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "context",
     "🤝",
-    "Adaptar actividades escolares a estudiantes adultos con trayectorias educativas interrumpidas, buscando estrategias concretas para evitar que abandonen.",
+    "Adaptar propuestas de enseñanza primaria para jóvenes y adultos con trayectorias escolares discontinuas, diseñando estrategias flexibles que sostengan su continuidad educativa.",
     { S: 4, E: 1, I: 1 }
   ),
   makeScenarioQuestion(
@@ -911,7 +912,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-quimica-minera",
     "context",
     "🛠️",
-    "Interpretar planos, manuales técnicos y tableros eléctricos o mecánicos para diagnosticar una avería y volver a poner en marcha un equipo detenido.",
+    "Interpretar planos, manuales técnicos y tableros electromecánicos para diagnosticar una avería y restablecer de forma segura un equipo detenido.",
     { R: 3, I: 2, C: 1 }
   ),
   makeScenarioQuestion(
@@ -921,7 +922,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-epja",
     "context",
     "🏫",
-    "Trabajar como docente en contextos socioeconómicos diversos, adaptando materiales de lengua, ciencias y matemática a la realidad del territorio y la comunidad.",
+    "Enseñar lengua, ciencias y matemática en contextos socioculturales diversos, contextualizando los materiales didácticos a la realidad territorial e intercultural de cada comunidad.",
     { S: 4, I: 1, A: 1 }
   ),
 
@@ -933,7 +934,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-eib",
     "foundation",
     "📚",
-    "Dedicar los primeros dos años de la carrera a estudiar pedagogía, psicología infantil y diseño de propuestas lúdicas antes de pasar a dar clases frente a una sala.",
+    "Transitar los dos primeros años con una base sólida en pedagogía, psicología educacional y juego, articulada con prácticas progresivas previas a las didácticas específicas.",
     { S: 3, I: 2, A: 1 }
   ),
   makeScenarioQuestion(
@@ -953,7 +954,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "foundation",
     "✍️",
-    "Acompañar procesos de alfabetización inicial en centros educativos para adultos, conectando los contenidos con trámites, cuentas y situaciones de la vida laboral.",
+    "Guiar procesos de alfabetización y terminalidad primaria en centros educativos para jóvenes y adultos, vinculando cada aprendizaje con el trabajo y la gestión cotidiana.",
     { S: 4, C: 2 }
   ),
   makeScenarioQuestion(

@@ -69,8 +69,8 @@ export const HISTORICAL_ARCHIVE = {
   },
   get event(): string {
     return isHistoricalMode()
-      ? "Archivo Histórico Institucional · IES N.° 3 «Escuela Normal Juan Ignacio Gorriti», Jujuy"
-      : "Plataforma de Orientación Vocacional y Oferta Académica · IES N.° 3, Jujuy";
+      ? 'Archivo Histórico Institucional · IES N.° 3 "Escuela Normal Juan Ignacio Gorriti", Jujuy'
+      : 'Plataforma de Orientación Vocacional y Oferta Académica · IES N.° 3 "Escuela Normal Juan Ignacio Gorriti", Jujuy';
   },
   get statusLabel(): string {
     return isHistoricalMode()

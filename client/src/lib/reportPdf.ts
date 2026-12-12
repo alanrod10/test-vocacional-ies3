@@ -37,6 +37,24 @@ async function fetchAsDataUrl(url: string) {
   }
 }
 
+export function sanitizePdfText(input: string): string {
+  return input
+    .split("\n")
+    .map((line) =>
+      line
+        .replace(/[\u00AB\u00BB\u201C\u201D]/g, '"')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u2014\u2013]/g, "-")
+        .replace(/\u2022/g, "-")
+        .replace(/\u2026/g, "...")
+        .replace(/\u2192/g, "->")
+        .replace(/[^\u0020-\u00FF]/g, "")
+        .replace(/ {2,}/g, " ")
+        .trim()
+    )
+    .join("\n");
+}
+
 function safeFileName(value: string) {
   return value
     .normalize("NFD")
@@ -71,11 +89,13 @@ export async function downloadVocationalReport(report: VocationalReport) {
   doc.setTextColor("#FFFFFF");
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
-  doc.text("Informe de Orientación Vocacional · Ciclo 2027", 44, 20.5);
+  doc.text(sanitizePdfText("Informe de Orientación Vocacional · Ciclo 2027"), 44, 20.5);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.3);
   doc.text(
-    "IES N.° 3 «Escuela Normal Juan Ignacio Gorriti» · Jujuy (Sede Central y Susques)",
+    sanitizePdfText(
+      'IES N.° 3 "Escuela Normal Juan Ignacio Gorriti" · Sede Central y Extensión Susques'
+    ),
     44,
     27
   );
@@ -88,18 +108,19 @@ export async function downloadVocationalReport(report: VocationalReport) {
     doc.setTextColor(crimson);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.text(title, 19, y + 1);
+    doc.text(sanitizePdfText(title), 19, y + 1);
     y += 10.5;
   };
 
-  const addText = (text: string, emphasis = false, fontSize = 9.5) => {
+  const addText = (rawText: string, emphasis = false, fontSize = 9.5) => {
+    const text = sanitizePdfText(rawText);
     doc.setTextColor(textDark);
     doc.setFont("helvetica", emphasis ? "bold" : "normal");
     doc.setFontSize(fontSize);
     const lines: string[] = doc.splitTextToSize(text, 172);
-    const lineHeight = fontSize <= 8.5 ? 4.3 : 4.8;
+    const lineHeight = fontSize >= 10.5 ? 5.4 : fontSize <= 8.5 ? 4.3 : 4.8;
     ensureSpace(lines.length * lineHeight + 3);
-    doc.text(lines, 19, y);
+    doc.text(lines, 19, y, { lineHeightFactor: 1.28 });
     y += lines.length * lineHeight + 3.2;
   };
 
@@ -137,7 +158,7 @@ export async function downloadVocationalReport(report: VocationalReport) {
   addTitle("Perfil de egreso y tareas destacadas");
   addText(report.profile.graduateRole);
   if (report.profile.tasks.length > 0) {
-    addText(report.profile.tasks.map((task) => `• ${task}`).join("\n"));
+    addText(report.profile.tasks.map((task) => `- ${task}`).join("\n"));
   }
 
   const planStatus = report.profile.planStatus ?? catalogWinner?.planStatus ?? "completo";
@@ -155,19 +176,19 @@ export async function downloadVocationalReport(report: VocationalReport) {
   } else {
     if (report.profile.subjects.length > 0) {
       addTitle("Espacios curriculares clave");
-      addText(report.profile.subjects.map((subject) => `• ${subject}`).join("\n"));
+      addText(report.profile.subjects.map((subject) => `- ${subject}`).join("\n"));
     }
 
-    addTitle("Plan de estudios oficial (1.° a 4.° Año)");
-    addText(`1.er Año: ${curriculum.year1.join(" · ")}`, false, 8.5);
+    addTitle("Plan de estudios oficial (1.° a 4.° año)");
+    addText(`1.° año: ${curriculum.year1.join(" · ")}`, false, 8.5);
     if (curriculum.year2?.length) {
-      addText(`2.do Año: ${curriculum.year2.join(" · ")}`, false, 8.5);
+      addText(`2.° año: ${curriculum.year2.join(" · ")}`, false, 8.5);
     }
     if (curriculum.year3?.length) {
-      addText(`3.er Año: ${curriculum.year3.join(" · ")}`, false, 8.5);
+      addText(`3.° año: ${curriculum.year3.join(" · ")}`, false, 8.5);
     }
     if (curriculum.year4?.length) {
-      addText(`4.to Año: ${curriculum.year4.join(" · ")}`, false, 8.5);
+      addText(`4.° año: ${curriculum.year4.join(" · ")}`, false, 8.5);
     }
   }
 
@@ -184,7 +205,7 @@ export async function downloadVocationalReport(report: VocationalReport) {
     const tieTag = ties[index] ? " · [Empate]" : "";
     const linkedProfile = PROGRAMS[item.program];
     const sedeTag = linkedProfile?.sedeLabel ? ` · Sede: ${linkedProfile.sedeLabel}` : "";
-    const headerLine = `${index + 1}. ${item.program} — ${getAffinityBand(item.score)}${sedeTag}${tieTag}`;
+    const headerLine = `${index + 1}. ${item.program} - ${getAffinityBand(item.score)}${sedeTag}${tieTag}`;
     const detailLine = linkedProfile
       ? `Tipo: ${item.area} | Duración: ${linkedProfile.duration} | Ámbito laboral: ${linkedProfile.field}`
       : `Tipo: ${item.area}`;
@@ -214,7 +235,7 @@ export async function downloadVocationalReport(report: VocationalReport) {
     8.3
   );
   addText(
-    `Atención Secretaría Académica: ${INSTITUTIONAL_INFO.horarioSecretaria}. También existe vía de ingreso para Mayores de 25 años sin secundario completo (${INSTITUTIONAL_INFO.ingresoMayores25.normativa}): consultar cronograma anual vigente en Secretaría.`,
+    `Atención Secretaría Académica: ${INSTITUTIONAL_INFO.horarioSecretaria}. También existe vía de ingreso para mayores de 25 años sin secundario completo (${INSTITUTIONAL_INFO.ingresoMayores25.normativa}): consultá el cronograma anual vigente en Secretaría Académica.`,
     false,
     8.3
   );
@@ -226,7 +247,9 @@ export async function downloadVocationalReport(report: VocationalReport) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
   doc.text(
-    `Desarrollo: ${INSTITUTIONAL_INFO.developerCredit.name} (${INSTITUTIONAL_INFO.developerCredit.linkedinUrl}) · ${INSTITUTIONAL_INFO.developerCredit.projectLabel}`,
+    sanitizePdfText(
+      `Desarrollo: ${INSTITUTIONAL_INFO.developerCredit.name} (${INSTITUTIONAL_INFO.developerCredit.linkedinUrl}) · ${INSTITUTIONAL_INFO.developerCredit.projectLabel}`
+    ),
     15,
     290.5
   );
