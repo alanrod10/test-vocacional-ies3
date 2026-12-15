@@ -1,19 +1,20 @@
 # Test Vocacional y Oferta Académica 2027 — IES N.° 3 "Escuela Normal Juan Ignacio Gorriti"
 
-> **Prototipo Funcional v1.0 — Plataforma de Orientación Vocacional y Exploración Curricular.** Aplicación web institucional para el **Instituto de Educación Superior N.° 3 "Escuela Normal Juan Ignacio Gorriti"** (San Salvador de Jujuy + Unidad de Extensión Susques, Jujuy, Argentina).
+> **Prototipo Funcional v1.1 — Plataforma de Orientación Vocacional y Exploración Curricular Oficial.** Aplicación web institucional para el **Instituto de Educación Superior N.° 3 "Escuela Normal Juan Ignacio Gorriti"** (Sede Central en San Salvador de Jujuy + Unidad de Extensión Susques, Jujuy, Argentina).
 
-La plataforma acompaña a aspirantes del ciclo 2027 mediante un **cuestionario situacional de 15 escenarios reales (2 a 3 minutos)** impulsado por el **Motor Psicométrico v3 simétrico**, un **Explorador interactivo con filtro por sede** para los **3 Profesorados (4 años)** y **2 Tecnicaturas Superiores**, información oficial de **Preinscripción 2027 por Plataforma Nexo** e **Ingreso para Mayores de 25 años (Res. N.° 114-S.E.-2002)**, y un **Panel Institucional (`/admin`)** con analítica Zero-PII y exportación dimensional para Power BI.
+La plataforma acompaña a aspirantes del ciclo 2027 mediante un **cuestionario situacional de 15 escenarios reales (2 a 3 minutos)** impulsado por el **Motor Psicométrico v3 simétrico**, un **Explorador interactivo con filtro por sede** para los **3 Profesorados de 4 años** y **2 Tecnicaturas Superiores de 3 años** (las 5 carreras alineadas al 100% con sus Diseños Curriculares oficiales vigentes), información clara de **Preinscripción 2027 por Plataforma Nexo** e **Ingreso para Mayores de 25 años (sin secundario completo)**, y un **Panel Institucional (`/admin`)** con analítica Zero-PII y exportación dimensional para Power BI.
 
 ---
 
-## Alcance Funcional (Prototipo v1.0 · Ciclo 2027)
+## Alcance Funcional (Prototipo v1.1 · Ciclo 2027)
 
 | Área | Implementación |
 | :--- | :--- |
-| **Oferta Académica 2027** | Catálogo `2027.01-ies3-oferta-5`: **3 Profesorados de 4 años** en Sede Central (Educación Inicial `31 UC`, Primaria EPJA `35 UC`, Primaria EIB `35 UC`) y **2 Tecnicaturas Superiores** (Química Minera Sustentable y Mantenimiento Industrial, con indicador limpio de plan en carga según Diseño Curricular vigente). |
+| **Oferta Académica 2027 (5 planes completos)** | Catálogo `2027.01-ies3-oferta-5` con las **5 carreras en `planStatus: "completo"`**, modalidad **Presencial**, carga horaria oficial y distribución porcentual por campos de formación: **Educación Inicial** (`31 UC + Taller`, 4 años), **Primaria EPJA** (`34 UC + Taller`, 4 años), **Primaria EIB** (`34 UC + Taller`, 4 años), **Química Minera Sustentable** (`24 espacios`, 3 años) y **Mantenimiento Industrial** (`26 espacios`, 3 años). |
+| **UX centrada en el estudiante** | Interfaz libre de sobrecarga normativa en el Hero, tarjetas externas, podio Top 1 / Top 3 y tabla comparativa, priorizando **Título Oficial, Duración, Modalidad Presencial, Sede y Turno** + micro-comparador **EPJA vs. EIB**. Respaldos legales ordenados en el pie de cada ficha, pestaña *Institución y autoridades* e informe PDF. |
 | **Filtro por Sede** | Etiquetas y filtro interactivo por **Todas**, **Sede Central (San Salvador de Jujuy)** y **Unidad de Extensión Susques**. |
 | **Motor Psicométrico v3** | Cuestionario `2027.01-ies3-escenarios-15` (15 situaciones concretas intercaladas en 3 rondas de 5) y motor `2027.01-ies3-v3-simetrico` con matriz estrictamente simétrica (3 primarios × 3 + 3 secundarios × 1 = 12 puntos máximos por carrera). Verificado en Monte Carlo ($N = 10.000$): Top-1 entre **19,51% y 20,58%**, empates exactos **1,57%** y recuperación **5/5**. |
-| **Resultados, PDF y Tarjeta QR** | Bloque protagonista #1 + alternativas afines #2 y #3 (siempre con sede), descarga de informe PDF (`jsPDF`) con escudo oficial, y tarjeta social PNG (`html-to-image`) con QR compartible. |
+| **Resultados, PDF y Tarjeta QR** | Bloque protagonista #1 + alternativas afines #2 y #3 (siempre con sede), descarga de informe PDF (`jsPDF`, Latin-1 seguro) con escudo oficial y plan completo año por año (4 años en Profesorados; 3 años en Tecnicaturas), y tarjeta social PNG (`html-to-image`) con QR compartible. |
 | **Privacidad Zero-PII** | `firstName` y `lastName` solo existen en memoria del navegador para el PDF y la tarjeta social; en TiDB Cloud / MySQL se persisten como `null`. Supresión estadística $N < 3$ + complementaria y umbral demográfico $N \ge 5$ en `/admin`. |
 | **Exportación Power BI** | Tablas dimensionales `FactEvaluaciones` (15 col.), `FactAfinidades` (8 col.) y `FactRespuestas` (7 col.) con sanitización contra inyección de fórmulas CSV (CWE-1236). |
 

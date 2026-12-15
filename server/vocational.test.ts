@@ -53,28 +53,46 @@ describe("motor vocacional — IES N.° 3 Oferta Académica 2027 (5 carreras · 
     );
     expect(fs.existsSync(shieldPath)).toBe(true);
 
-    // Verificar exactamente 31, 35, 35 materias en profesorados y 0 en tecnicaturas
+    // Verificar exactamente 31, 34, 34 UC (+ taller) en profesorados y 24, 26 espacios en tecnicaturas
     const totalUnits = (id: keyof typeof PROGRAM_BY_ID) => {
       const c = PROGRAM_BY_ID[id].curriculum;
       return c.year1.length + c.year2.length + c.year3.length + c.year4.length;
     };
 
     expect(totalUnits("prof-inicial")).toBe(31);
-    expect(PROGRAM_BY_ID["prof-inicial"].resolution).toBe("Res. N.° 13928-E-19");
+    expect(PROGRAM_BY_ID["prof-inicial"].planStatus).toBe("completo");
+    expect(PROGRAM_BY_ID["prof-inicial"].curriculum.residencyWorkshop?.name).toBe(
+      "Sistematización de Experiencias"
+    );
+    expect(PROGRAM_BY_ID["prof-inicial"].resolution).toBe("Res. N.° 13928-E/19");
 
-    expect(totalUnits("prof-primaria-epja")).toBe(35);
-    expect(PROGRAM_BY_ID["prof-primaria-epja"].resolution).toBe("Res. N.° 13968-E-19");
+    expect(totalUnits("prof-primaria-epja")).toBe(34);
+    expect(PROGRAM_BY_ID["prof-primaria-epja"].planStatus).toBe("completo");
+    expect(PROGRAM_BY_ID["prof-primaria-epja"].curriculum.residencyWorkshop?.name).toBe(
+      "Sistematización de Experiencias"
+    );
+    expect(PROGRAM_BY_ID["prof-primaria-epja"].resolution).toBe("Res. N.° 13968-E/19");
 
-    expect(totalUnits("prof-primaria-eib")).toBe(35);
-    expect(PROGRAM_BY_ID["prof-primaria-eib"].resolution).toBe("Res. N.° 13933-E-19");
+    expect(totalUnits("prof-primaria-eib")).toBe(34);
+    expect(PROGRAM_BY_ID["prof-primaria-eib"].planStatus).toBe("completo");
+    expect(PROGRAM_BY_ID["prof-primaria-eib"].curriculum.residencyWorkshop?.name).toBe(
+      "Sistematización de Experiencias"
+    );
+    expect(PROGRAM_BY_ID["prof-primaria-eib"].resolution).toBe("Res. N.° 13933-E/19");
 
-    expect(totalUnits("tec-quimica-minera")).toBe(0);
-    expect(PROGRAM_BY_ID["tec-quimica-minera"].planStatus).toBe("en_carga");
-    expect(PROGRAM_BY_ID["tec-quimica-minera"].resolution).toBe("Res. N.° 4658-E-17");
+    expect(totalUnits("tec-quimica-minera")).toBe(24);
+    expect(PROGRAM_BY_ID["tec-quimica-minera"].planStatus).toBe("completo");
+    expect(PROGRAM_BY_ID["tec-quimica-minera"].curriculum.year4).toHaveLength(0);
+    expect(PROGRAM_BY_ID["tec-quimica-minera"].resolution).toBe("Res. N.° 7557-E/25");
 
-    expect(totalUnits("tec-mantenimiento-industrial")).toBe(0);
-    expect(PROGRAM_BY_ID["tec-mantenimiento-industrial"].planStatus).toBe("en_carga");
-    expect(PROGRAM_BY_ID["tec-mantenimiento-industrial"].resolution).toBe("Res. N.° 7556-E-25");
+    expect(totalUnits("tec-mantenimiento-industrial")).toBe(26);
+    expect(PROGRAM_BY_ID["tec-mantenimiento-industrial"].planStatus).toBe("completo");
+    expect(PROGRAM_BY_ID["tec-mantenimiento-industrial"].curriculum.year4).toHaveLength(0);
+    expect(PROGRAM_BY_ID["tec-mantenimiento-industrial"].resolution).toBe("Res. N.° 7556-E/25");
+
+    const catalogText = JSON.stringify(PROGRAM_CATALOG);
+    expect(catalogText).not.toContain("Análisis de las Instituciones Educativas");
+    expect(catalogText).not.toContain("4658-E-17");
 
     PROGRAM_NAMES.forEach((programName) => {
       const program = PROGRAMS[programName];
@@ -203,7 +221,7 @@ describe("motor vocacional — IES N.° 3 Oferta Académica 2027 (5 carreras · 
     expect(INSTITUTIONAL_INFO.website).toBe("https://ifdc3-juj.infd.edu.ar/sitio/");
     expect(INSTITUTIONAL_INFO.preinscripcion.periodo).toBe("Del 14 al 29 de diciembre");
     expect(INSTITUTIONAL_INFO.preinscripcion.modalidad).toContain("Plataforma Nexo");
-    expect(INSTITUTIONAL_INFO.ingresoMayores25.normativa).toBe("Resolución N.° 114-S.E.-2002");
+    expect(INSTITUTIONAL_INFO.ingresoMayores25.normativa).toBe("Res. N.° 114-S.E.-2002");
     expect(INSTITUTIONAL_INFO.autoridades).toHaveLength(3);
   });
 
@@ -260,7 +278,7 @@ describe("motor vocacional — IES N.° 3 Oferta Académica 2027 (5 carreras · 
         age: 35,
         sex: "Femenino",
         locality: "Departamento Susques",
-        educationStatus: "Mayor de 25 años sin secundario completo (Res. N.° 114-S.E.-2002)",
+        educationStatus: "Mayor de 25 años sin secundario completo",
         studyIntent: "Explorar la Oferta Académica 2027 del IES N.° 3",
         dataConsent: true,
         resultProgram: mant.name,

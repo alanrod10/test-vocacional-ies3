@@ -134,18 +134,28 @@ export async function downloadVocationalReport(report: VocationalReport) {
   const winnerTieNote = winnerTie ? " · [Empate en 1.er lugar]" : "";
 
   const catalogWinner = PROGRAMS[report.winner.program];
+  const winnerOfficialTitle = report.profile.officialTitle ?? catalogWinner?.officialTitle;
+  const winnerModality = report.profile.modality ?? catalogWinner?.modality ?? "Presencial";
   const winnerSede = report.profile.sedeLabel ?? catalogWinner?.sedeLabel ?? "Sede Central";
   const winnerTurno = report.profile.turnoDetalle ?? catalogWinner?.turnoDetalle;
   const winnerDuration = report.profile.duration ?? catalogWinner?.duration ?? "Título oficial";
-  const winnerResolution = report.profile.resolution ?? catalogWinner?.resolution;
+  const winnerWorkload = report.profile.workload?.label ?? catalogWinner?.workload?.label;
+  const winnerLegalFootnote =
+    report.profile.legalFootnote ??
+    catalogWinner?.legalFootnote ??
+    (report.profile.resolution ?? catalogWinner?.resolution
+      ? `Validez oficial · ${report.profile.resolution ?? catalogWinner?.resolution}`
+      : undefined);
 
   const metadataParts = [
+    ...(winnerOfficialTitle ? [`Título oficial: ${winnerOfficialTitle}`] : []),
     `Tipo: ${report.winner.area}`,
     `Nivel: ${getAffinityBand(report.winner.score)}${winnerTieNote}`,
+    `Duración: ${winnerDuration}`,
+    `Modalidad: ${winnerModality}`,
+    ...(winnerWorkload ? [`Carga horaria: ${winnerWorkload}`] : []),
     `Sede: ${winnerSede}`,
     ...(winnerTurno ? [`Cursado: ${winnerTurno}`] : []),
-    `Duración: ${winnerDuration}`,
-    ...(winnerResolution ? [winnerResolution] : []),
   ];
 
   addTitle("Carrera con mayor afinidad (#1)");
@@ -161,25 +171,25 @@ export async function downloadVocationalReport(report: VocationalReport) {
     addText(report.profile.tasks.map((task) => `- ${task}`).join("\n"));
   }
 
-  const planStatus = report.profile.planStatus ?? catalogWinner?.planStatus ?? "completo";
   const curriculum = report.profile.curriculum ?? catalogWinner?.curriculum;
 
-  if (planStatus === "en_carga" || !curriculum?.year1?.length) {
-    addTitle("Plan de estudios oficial");
-    addText(
-      report.profile.planPendingMessage ??
-        catalogWinner?.planPendingMessage ??
-        "Plan de estudios completo en carga según Diseño Curricular vigente. Consultá el detalle actualizado en Secretaría Académica.",
-      false,
-      9
-    );
-  } else {
+  if (curriculum?.year1?.length) {
     if (report.profile.subjects.length > 0) {
       addTitle("Espacios curriculares clave");
       addText(report.profile.subjects.map((subject) => `- ${subject}`).join("\n"));
     }
 
-    addTitle("Plan de estudios oficial (1.° a 4.° año)");
+    const yearRangeLabel = curriculum.year4?.length ? "1.° a 4.° año" : "1.° a 3.° año";
+    addTitle(`Plan de estudios oficial (${yearRangeLabel})`);
+    if (curriculum.totalUnitsLabel) {
+      addText(
+        `Estructura curricular: ${curriculum.totalUnitsLabel}${
+          winnerWorkload ? ` · Carga horaria: ${winnerWorkload}` : ""
+        }.`,
+        false,
+        8.5
+      );
+    }
     addText(`1.° año: ${curriculum.year1.join(" · ")}`, false, 8.5);
     if (curriculum.year2?.length) {
       addText(`2.° año: ${curriculum.year2.join(" · ")}`, false, 8.5);
@@ -188,8 +198,18 @@ export async function downloadVocationalReport(report: VocationalReport) {
       addText(`3.° año: ${curriculum.year3.join(" · ")}`, false, 8.5);
     }
     if (curriculum.year4?.length) {
-      addText(`4.° año: ${curriculum.year4.join(" · ")}`, false, 8.5);
+      const year4Items = curriculum.residencyWorkshop
+        ? [
+            ...curriculum.year4,
+            `${curriculum.residencyWorkshop.name} (${curriculum.residencyWorkshop.roleLabel})`,
+          ]
+        : curriculum.year4;
+      addText(`4.° año: ${year4Items.join(" · ")}`, false, 8.5);
     }
+  }
+
+  if (winnerLegalFootnote) {
+    addText(`Respaldo normativo: ${winnerLegalFootnote}.`, false, 8);
   }
 
   addTitle("Ámbito laboral");
@@ -225,7 +245,7 @@ export async function downloadVocationalReport(report: VocationalReport) {
   addTitle("Información institucional, Preinscripción 2027 y contacto");
   addText(`${INSTITUTION_INFO.name}. ${INSTITUTION_INFO.offer}`);
   addText(
-    `${INSTITUTIONAL_INFO.preinscripcion.titulo}: ${INSTITUTIONAL_INFO.preinscripcion.periodo} (${INSTITUTIONAL_INFO.preinscripcion.normativa}). ${INSTITUTIONAL_INFO.preinscripcion.modalidad}`,
+    `${INSTITUTIONAL_INFO.preinscripcion.titulo}: ${INSTITUTIONAL_INFO.preinscripcion.periodo}. ${INSTITUTIONAL_INFO.preinscripcion.modalidad}`,
     true,
     8.8
   );
@@ -235,9 +255,14 @@ export async function downloadVocationalReport(report: VocationalReport) {
     8.3
   );
   addText(
-    `Atención Secretaría Académica: ${INSTITUTIONAL_INFO.horarioSecretaria}. También existe vía de ingreso para mayores de 25 años sin secundario completo (${INSTITUTIONAL_INFO.ingresoMayores25.normativa}): consultá el cronograma anual vigente en Secretaría Académica.`,
+    `Atención Secretaría Académica: ${INSTITUTIONAL_INFO.horarioSecretaria}. También existe vía de ingreso para mayores de 25 años sin secundario completo: consultá el cronograma anual vigente en Secretaría Académica.`,
     false,
     8.3
+  );
+  addText(
+    `Marco normativo de referencia: Preinscripción (${INSTITUTIONAL_INFO.preinscripcion.normativa}) · Ingreso mayores de 25 años (${INSTITUTIONAL_INFO.ingresoMayores25.normativa}).`,
+    false,
+    7.8
   );
 
   // Pie institucional unificado en la página final (respetando margen A4 estricto)

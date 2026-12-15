@@ -26,6 +26,7 @@ import { InstitutionalFooter } from "@/components/InstitutionalFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   CurriculumTabs,
+  FormationFieldsBar,
   InstitutionalContactBanner,
   Mayores25Modal,
   OfertaEducativa2027Section,
@@ -48,7 +49,6 @@ import {
   Clock,
   Download,
   ExternalLink,
-  FileClock,
   FileText,
   GraduationCap,
   Info,
@@ -95,7 +95,7 @@ const educationOptions = [
   "Secundario: 4.° o 5.° año",
   "Secundario: último año",
   "Egresé del secundario",
-  "Mayor de 25 años sin secundario completo (Res. N.° 114-S.E.-2002)",
+  "Mayor de 25 años sin secundario completo",
   "Estudio o trabajo actualmente",
   "Otra situación educativa",
 ];
@@ -607,7 +607,7 @@ function Registration({
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B91C1C]/20 bg-[#FEF2F2] px-3.5 py-1.5 text-xs font-black uppercase tracking-[0.13em] text-[#991B1B] shadow-2xs dark:border-red-400/30 dark:bg-red-500/15 dark:text-red-200">
             <Sparkles size={14} className="text-[#B91C1C] dark:text-amber-300" /> Ciclo 2027 ·
-            Prototipo v1.0
+            Prototipo v1.1
           </span>
           <span className="inline-flex items-center rounded-full bg-[#7F1D1D] px-3 py-1.5 text-xs font-extrabold tracking-wide text-amber-200 dark:border dark:border-amber-400/30 dark:bg-[#2A1B1E] dark:text-amber-300">
             Escuela Normal Juan Ignacio Gorriti
@@ -646,15 +646,12 @@ function Registration({
           </span>
           <div className="min-w-0">
             <p className="font-display text-sm font-black leading-snug text-[#111827] dark:text-zinc-100 sm:text-[15px]">
-              {INSTITUTIONAL_INFO.preinscripcion.titulo}:{" "}
-              <span className="text-[#B91C1C] dark:text-amber-300">
-                {INSTITUTIONAL_INFO.preinscripcion.periodo}
-              </span>
+              Preinscripción Ciclo 2027:{" "}
+              <span className="text-[#B91C1C] dark:text-amber-300">del 14 al 29 de diciembre</span>
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-              Preinscripción a 1.° año vía <strong>Plataforma Nexo</strong> (Nota Múltiple N.°
-              48-DES-26, del 09/12/2026 · Resolución N.° 105-E-2026). Procedimiento detallado a
-              confirmar por canales oficiales del IES N.° 3.
+              Inscripción a 1.° año por <strong>Plataforma Nexo</strong> (procedimiento detallado a
+              confirmar por canales oficiales del IES).
             </p>
           </div>
         </div>
@@ -701,7 +698,7 @@ function Registration({
             className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-amber-300/80 bg-amber-50 px-4 py-3 font-display text-xs font-extrabold text-[#92400E] transition hover:bg-amber-100 active:scale-[0.985] dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-200 dark:hover:bg-amber-500/25 sm:text-sm"
           >
             <Info size={16} />
-            Ingreso mayores de 25 años (Res. N.° 114-S.E.-2002)
+            Ingreso Mayores de 25 años (sin secundario completo)
           </button>
         </div>
 
@@ -1408,10 +1405,7 @@ function ResultStep({
               <SedeBadge sede={profile.sede} sedeLabel={profile.sedeLabel} variant="onDark" />
               <TurnoBadge turno={profile.turno} variant="onDark" />
               <span className="inline-flex items-center rounded-xl bg-white/12 px-3 py-2 text-xs font-bold text-stone-100">
-                {profile.duration}
-              </span>
-              <span className="inline-flex items-center rounded-xl bg-white/12 px-3 py-2 text-xs font-bold text-amber-200">
-                {profile.resolution}
+                Título Oficial · {profile.duration} · {profile.modality}
               </span>
               {isWinnerTie && (
                 <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#fde68a] px-3 py-2 text-xs font-black text-[#713f12] shadow-2xs sm:text-sm">
@@ -1465,7 +1459,8 @@ function ResultStep({
                 Realidad del cursado y plan de estudios
               </h2>
               <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                Información oficial del IES N.° 3 ({profile.resolution} · {profile.sedeLabel})
+                Título oficial: {profile.officialTitle} · {profile.duration} · Modalidad{" "}
+                {profile.modality} · {profile.workload.label}
               </p>
             </div>
           </div>
@@ -1507,11 +1502,13 @@ function ResultStep({
             </ul>
           </div>
 
-          {/* Plan de estudios (4 años en Profesorados o estado en_carga en Tecnicaturas) */}
+          {/* Distribución por campos de formación */}
+          <FormationFieldsBar fields={profile.formationFields} />
+
+          {/* Plan de estudios oficial completo (1.° a 4.° año o 1.° a 3.° año) */}
           <CurriculumTabs
             curriculum={profile.curriculum}
             planStatus={profile.planStatus}
-            planPendingMessage={profile.planPendingMessage}
             accentColor={meta.color}
           />
 
@@ -1597,6 +1594,11 @@ function ResultStep({
                           <SedeBadge sede={itemProfile.sede} size="xs" />
                         )}
                         {itemProfile && <TurnoBadge turno={itemProfile.turno} size="xs" />}
+                        {itemProfile && (
+                          <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[11px] font-bold text-zinc-700 dark:bg-[#232732] dark:text-zinc-300">
+                            {itemProfile.duration} · {itemProfile.modality}
+                          </span>
+                        )}
                         {isTie && (
                           <span className="rounded-md border border-amber-300/70 bg-amber-50 px-1.5 py-0.5 text-[11px] font-extrabold text-amber-800 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300">
                             Empate
@@ -1627,9 +1629,9 @@ function ResultStep({
                           className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-extrabold text-[#991B1B] transition hover:bg-[#991B1B] hover:text-white dark:bg-red-500/15 dark:text-red-200 dark:hover:bg-[#DC2626] dark:hover:text-white"
                         >
                           <BookOpen size={13} />
-                          {itemProfile.planStatus === "completo"
-                            ? "Ver plan de estudios (1.° a 4.° año)"
-                            : "Ver ficha técnica"}
+                          {itemProfile.curriculum.year4.length > 0
+                            ? "Ver ficha y plan (1.° a 4.° año)"
+                            : "Ver ficha y plan (1.° a 3.° año)"}
                         </button>
                       </div>
                     )}
@@ -1704,7 +1706,7 @@ function ResultStep({
                             className="h-2 w-2 rounded-full"
                             style={{ backgroundColor: rowMeta.color }}
                           />
-                          {row.area}
+                          {row.area} · Título Oficial · {row.duration} · {row.modality}
                         </span>
                       </div>
                     </div>
@@ -1723,20 +1725,14 @@ function ResultStep({
                         Plan de estudios
                       </dt>
                       <dd className="mt-1 flex flex-wrap gap-1.5">
-                        {row.planStatus === "completo" ? (
-                          row.subjects.map((subject) => (
-                            <span
-                              key={subject}
-                              className="rounded-full bg-[#FEF2F2] px-2 py-1 text-xs font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200"
-                            >
-                              {subject}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-[#92400E] dark:bg-amber-500/15 dark:text-amber-200">
-                            <FileClock size={12} /> Plan en carga según Diseño Curricular vigente
+                        {row.subjects.map((subject) => (
+                          <span
+                            key={subject}
+                            className="rounded-full bg-[#FEF2F2] px-2 py-1 text-xs font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200"
+                          >
+                            {subject}
                           </span>
-                        )}
+                        ))}
                       </dd>
                     </div>
                     <div>
@@ -1826,7 +1822,7 @@ function ResultStep({
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: rowMeta.color }}
                           />
-                          {row.area} · {row.resolution}
+                          {row.area} · Título Oficial · {row.duration} · {row.modality}
                         </span>
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
                           <span className="inline-flex rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-extrabold text-[#991B1B] dark:bg-red-500/20 dark:text-red-200">
@@ -1844,20 +1840,14 @@ function ResultStep({
                       <td className="border-b border-zinc-200/70 px-2.5 py-4 leading-relaxed dark:border-zinc-800">
                         <p className="break-words">{row.focus}</p>
                         <div className="mt-2 flex flex-wrap gap-1">
-                          {row.planStatus === "completo" ? (
-                            row.subjects.map((subject) => (
-                              <span
-                                key={subject}
-                                className="rounded-lg bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200"
-                              >
-                                {subject}
-                              </span>
-                            ))
-                          ) : (
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-[#92400E] dark:bg-amber-500/15 dark:text-amber-200">
-                              <FileClock size={11} /> Plan en carga oficial
+                          {row.subjects.map((subject) => (
+                            <span
+                              key={subject}
+                              className="rounded-lg bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200"
+                            >
+                              {subject}
                             </span>
-                          )}
+                          ))}
                         </div>
                       </td>
                       <td className="border-b border-zinc-200/70 px-2.5 py-4 leading-relaxed dark:border-zinc-800">

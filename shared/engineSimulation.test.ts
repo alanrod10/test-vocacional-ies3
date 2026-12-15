@@ -23,7 +23,7 @@ import { formatSimulationReport, runEngineSimulation } from "../scripts/simulate
 
 describe("Laboratorio Psicométrico — Oferta Académica 2027 IES N.° 3 (Motor v3 · 15 Situaciones · 5 Carreras)", () => {
   describe("1. Integridad del Catálogo Oficial IES N.° 3, Unidades Curriculares y Escudo Oficial", () => {
-    it("verifica las 5 carreras activas (3 profesorados con 31/35/35 UC y 2 tecnicaturas en carga sin materias inventadas) y existencia del escudo oficial", () => {
+    it("verifica las 5 carreras activas con plan completo (31/34/34 UC + taller y 24/26 espacios en 3 años), metadatos oficiales y existencia del escudo", () => {
       expect(CATALOG_VERSION).toBe("2027.01-ies3-oferta-5");
       expect(QUESTIONNAIRE_VERSION).toBe("2027.01-ies3-escenarios-15");
       expect(ENGINE_VERSION).toBe("2027.01-ies3-v3-simetrico");
@@ -43,7 +43,7 @@ describe("Laboratorio Psicométrico — Oferta Académica 2027 IES N.° 3 (Motor
       expect(fs.existsSync(shieldFile)).toBe(true);
       expect(fs.statSync(shieldFile).size).toBeGreaterThan(10_000);
 
-      // Verificar cantidades exactas de unidades curriculares en los 3 profesorados
+      // Verificar cantidades exactas de unidades/espacios curriculares en las 5 carreras
       const inicial = PROGRAM_BY_ID["prof-inicial"];
       const epja = PROGRAM_BY_ID["prof-primaria-epja"];
       const eib = PROGRAM_BY_ID["prof-primaria-eib"];
@@ -58,27 +58,68 @@ describe("Laboratorio Psicométrico — Oferta Académica 2027 IES N.° 3 (Motor
 
       expect(inicial.planStatus).toBe("completo");
       expect(countUnits(inicial)).toBe(31);
+      expect(inicial.curriculum.year1).toHaveLength(8);
+      expect(inicial.curriculum.year2).toHaveLength(8);
+      expect(inicial.curriculum.year3).toHaveLength(9);
+      expect(inicial.curriculum.year4).toHaveLength(6);
+      expect(inicial.curriculum.residencyWorkshop?.name).toBe("Sistematización de Experiencias");
+      expect(inicial.resolution).toBe("Res. N.° 13928-E/19");
+
       expect(epja.planStatus).toBe("completo");
-      expect(countUnits(epja)).toBe(35);
+      expect(countUnits(epja)).toBe(34);
+      expect(epja.curriculum.year1).toHaveLength(9);
+      expect(epja.curriculum.year2).toHaveLength(9);
+      expect(epja.curriculum.year3).toHaveLength(9);
+      expect(epja.curriculum.year4).toHaveLength(7);
+      expect(epja.curriculum.residencyWorkshop?.name).toBe("Sistematización de Experiencias");
+      expect(epja.resolution).toBe("Res. N.° 13968-E/19");
+
       expect(eib.planStatus).toBe("completo");
-      expect(countUnits(eib)).toBe(35);
+      expect(countUnits(eib)).toBe(34);
+      expect(eib.curriculum.year1).toHaveLength(9);
+      expect(eib.curriculum.year2).toHaveLength(9);
+      expect(eib.curriculum.year3).toHaveLength(9);
+      expect(eib.curriculum.year4).toHaveLength(7);
+      expect(eib.curriculum.residencyWorkshop?.name).toBe("Sistematización de Experiencias");
+      expect(eib.resolution).toBe("Res. N.° 13933-E/19");
 
-      // Cero invención de materias en las 2 tecnicaturas
-      expect(quimica.planStatus).toBe("en_carga");
-      expect(countUnits(quimica)).toBe(0);
-      expect(quimica.subjects).toHaveLength(0);
-      expect(quimica.planPendingMessage).toContain("Res. N.° 4658-E-17");
+      expect(quimica.planStatus).toBe("completo");
+      expect(countUnits(quimica)).toBe(24);
+      expect(quimica.curriculum.year1).toHaveLength(7);
+      expect(quimica.curriculum.year2).toHaveLength(10);
+      expect(quimica.curriculum.year3).toHaveLength(7);
+      expect(quimica.curriculum.year4).toHaveLength(0);
+      expect(quimica.curriculum.residencyWorkshop).toBeUndefined();
+      expect(quimica.subjects.length).toBeGreaterThanOrEqual(4);
+      expect(quimica.resolution).toBe("Res. N.° 7557-E/25");
 
-      expect(mant.planStatus).toBe("en_carga");
-      expect(countUnits(mant)).toBe(0);
-      expect(mant.subjects).toHaveLength(0);
-      expect(mant.planPendingMessage).toContain("Res. N.° 7556-E-25");
+      expect(mant.planStatus).toBe("completo");
+      expect(countUnits(mant)).toBe(26);
+      expect(mant.curriculum.year1).toHaveLength(8);
+      expect(mant.curriculum.year2).toHaveLength(9);
+      expect(mant.curriculum.year3).toHaveLength(9);
+      expect(mant.curriculum.year4).toHaveLength(0);
+      expect(mant.curriculum.residencyWorkshop).toBeUndefined();
+      expect(mant.subjects.length).toBeGreaterThanOrEqual(4);
+      expect(mant.resolution).toBe("Res. N.° 7556-E/25");
+
+      // Auditoría de limpieza curricular: ausencia total de materias inexistentes y resolución derogada
+      const serializedCatalog = JSON.stringify(PROGRAM_CATALOG);
+      expect(serializedCatalog).not.toContain("Análisis de las Instituciones Educativas");
+      expect(serializedCatalog).not.toContain("Ciencias Naturales y su Didáctica I");
+      expect(serializedCatalog).not.toContain("4658-E-17");
 
       for (const program of ACTIVE_PROGRAMS) {
         expect(OFFICIAL_AREA_KEYS).toContain(program.area);
+        expect(program.planStatus).toBe("completo");
+        expect(program.modality).toBe("Presencial");
+        expect(program.officialTitle).toBeTruthy();
+        expect(program.workload.label).toBeTruthy();
+        expect(program.formationFields).toHaveLength(4);
         expect(program.sede).toBeTruthy();
         expect(program.sedeLabel).toBeTruthy();
         expect(program.resolution).toMatch(/^Res\. N\.° /);
+        expect(program.legalFootnote).toContain(program.resolution);
       }
     });
   });

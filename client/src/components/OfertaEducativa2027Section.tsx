@@ -11,6 +11,7 @@ import {
   type AreaKey,
   type PlanStatus,
   type ProgramCurriculum,
+  type ProgramFormationField,
   type ProgramProfile,
   type ProgramSede,
   type SedeFilter,
@@ -19,6 +20,7 @@ import {
 import { getAreaVisuals } from "@/lib/areaVisuals";
 import {
   AlertCircle,
+  Award,
   BookOpen,
   Building2,
   Calendar,
@@ -26,13 +28,13 @@ import {
   ClipboardCheck,
   Clock,
   ExternalLink,
-  FileClock,
   GraduationCap,
   Info,
   Mail,
   MapPin,
   Phone,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Sun,
   Sunset,
@@ -157,15 +159,74 @@ export function SedeBadge({
   );
 }
 
+function getFormationFieldColor(label: string): string {
+  if (label.includes("Práctica")) return "#D97706";
+  if (label.includes("Específica")) return "#B91C1C";
+  if (label.includes("Fundamento")) return "#7F1D1D";
+  if (label.includes("Definición")) return "#92400E";
+  return "#52525B";
+}
+
+export function FormationFieldsBar({
+  fields,
+}: {
+  fields: ProgramFormationField[];
+}) {
+  return (
+    <div className="ies-surface-subtle rounded-2xl p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-red-300">
+          Distribución por campos de formación
+        </p>
+        <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+          Equilibrio entre teoría y práctica
+        </span>
+      </div>
+      <div
+        className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-zinc-200/80 dark:bg-[#171A21]"
+        role="img"
+        aria-label={fields.map((f) => `${f.label}: ${f.displayPercentage}`).join(", ")}
+      >
+        {fields.map((field) => (
+          <div
+            key={field.label}
+            style={{
+              width: `${field.percentage}%`,
+              backgroundColor: getFormationFieldColor(field.label),
+            }}
+            title={`${field.label}: ${field.displayPercentage}`}
+            className="h-full border-r border-white/60 last:border-r-0 dark:border-zinc-900/60"
+          />
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {fields.map((field) => (
+          <span
+            key={field.label}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/80 bg-white px-2.5 py-1 text-[11px] font-bold text-zinc-700 dark:border-zinc-700/70 dark:bg-[#171A21] dark:text-zinc-200"
+          >
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: getFormationFieldColor(field.label) }}
+            />
+            <span>{field.label}</span>
+            <span className="font-black text-[#111827] dark:text-white">
+              {field.displayPercentage}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function CurriculumTabs({
   curriculum,
   planStatus = "completo",
-  planPendingMessage,
   accentColor = "#B91C1C",
 }: {
   curriculum: ProgramCurriculum;
   planStatus?: PlanStatus;
-  planPendingMessage?: string;
   accentColor?: string;
 }) {
   const [activeYear, setActiveYear] = useState<"year1" | "year2" | "year3" | "year4">("year1");
@@ -175,26 +236,7 @@ export function CurriculumTabs({
     setActiveYear("year1");
   }, [curriculum]);
 
-  if (planStatus === "en_carga") {
-    return (
-      <div className="rounded-2xl border border-amber-300/70 bg-amber-50/80 p-5 dark:border-amber-400/30 dark:bg-amber-500/10">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-[#B45309] dark:bg-amber-500/20 dark:text-amber-300">
-            <FileClock size={20} />
-          </span>
-          <div>
-            <p className="font-display text-sm font-extrabold text-[#111827] dark:text-zinc-100">
-              Plan de estudios completo en carga según Diseño Curricular vigente
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-sm">
-              {planPendingMessage ??
-                "Plan de estudios año por año en proceso de carga oficial según Diseño Curricular vigente. Consultá el detalle actualizado en Secretaría Académica."}
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  void planStatus;
 
   const years = [
     { key: "year1" as const, label: "1.° año", items: curriculum.year1 },
@@ -203,15 +245,17 @@ export function CurriculumTabs({
     { key: "year4" as const, label: "4.° año", items: curriculum.year4 },
   ].filter((yr) => yr.items.length > 0);
 
-  const currentItems = curriculum[activeYear] ?? [];
-  const totalUnits = years.reduce((acc, yr) => acc + yr.items.length, 0);
+  const safeActiveYear = years.some((yr) => yr.key === activeYear) ? activeYear : "year1";
+  const currentItems = curriculum[safeActiveYear] ?? [];
+  const totalUnits = curriculum.officialUnitsCount;
+  const showWorkshop = safeActiveYear === "year4" && Boolean(curriculum.residencyWorkshop);
 
   return (
     <div className="ies-surface-subtle rounded-2xl p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
         <div>
           <p className="font-display text-sm font-extrabold text-[#111827] dark:text-zinc-100">
-            Plan de estudios oficial ({totalUnits} unidades curriculares)
+            Plan de estudios oficial ({totalUnits} {curriculum.unitTerm})
           </p>
           {curriculum.totalUnitsLabel && (
             <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
@@ -221,7 +265,11 @@ export function CurriculumTabs({
         </div>
         <div className="inline-flex flex-wrap rounded-xl border border-zinc-200/90 bg-white p-1 shadow-2xs dark:border-zinc-700/80 dark:bg-[#171A21]">
           {years.map((yr) => {
-            const isSelected = activeYear === yr.key;
+            const isSelected = safeActiveYear === yr.key;
+            const countTag =
+              yr.key === "year4" && curriculum.residencyWorkshop
+                ? `${yr.items.length} + Taller`
+                : String(yr.items.length);
             return (
               <button
                 key={yr.key}
@@ -234,7 +282,7 @@ export function CurriculumTabs({
                 }`}
                 style={isSelected ? { backgroundColor: accentColor } : undefined}
               >
-                {yr.label} ({yr.items.length})
+                {yr.label} ({countTag})
               </button>
             );
           })}
@@ -242,29 +290,46 @@ export function CurriculumTabs({
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.ol
-          key={activeYear}
+        <motion.div
+          key={safeActiveYear}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: EASE_OUT_EXPO }}
-          className="mt-2 grid gap-2 sm:grid-cols-2"
         >
-          {currentItems.map((subject, idx) => (
-            <li
-              key={`${activeYear}-${subject}-${idx}`}
-              className="flex items-start gap-2.5 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-bold leading-snug text-[#111827] shadow-2xs dark:border-zinc-700/70 dark:bg-[#171A21] dark:text-zinc-200"
-            >
-              <span
-                className="mt-0.5 inline-grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-black text-white shadow-2xs"
-                style={{ backgroundColor: accentColor }}
+          <ol className="mt-2 grid gap-2 sm:grid-cols-2">
+            {currentItems.map((subject, idx) => (
+              <li
+                key={`${safeActiveYear}-${subject}-${idx}`}
+                className="flex items-start gap-2.5 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-bold leading-snug text-[#111827] shadow-2xs dark:border-zinc-700/70 dark:bg-[#171A21] dark:text-zinc-200"
               >
-                {idx + 1}
-              </span>
-              <span>{subject}</span>
-            </li>
-          ))}
-        </motion.ol>
+                <span
+                  className="mt-0.5 inline-grid h-5 w-5 shrink-0 place-items-center rounded-md text-[10px] font-black text-white shadow-2xs"
+                  style={{ backgroundColor: accentColor }}
+                >
+                  {idx + 1}
+                </span>
+                <span>{subject}</span>
+              </li>
+            ))}
+          </ol>
+
+          {showWorkshop && curriculum.residencyWorkshop && (
+            <div className="mt-3 rounded-xl border border-amber-300/75 bg-amber-50/85 px-3.5 py-2.5 dark:border-amber-400/30 dark:bg-amber-500/12">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-[#B45309] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                  {curriculum.residencyWorkshop.roleLabel}
+                </span>
+                <span className="text-xs font-extrabold text-[#111827] dark:text-zinc-100">
+                  {curriculum.residencyWorkshop.name}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] font-medium leading-relaxed text-amber-950 dark:text-amber-200">
+                {curriculum.residencyWorkshop.note}
+              </p>
+            </div>
+          )}
+        </motion.div>
       </AnimatePresence>
     </div>
   );
@@ -441,12 +506,22 @@ export function ProgramDetailModal({
                 />
                 <div className="flex items-start justify-between gap-4 pt-1">
                   <div>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${visuals.badgeClass}`}
-                    >
-                      <span>{visuals.icon}</span>
-                      {program.area}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${visuals.badgeClass}`}
+                      >
+                        <span>{visuals.icon}</span>
+                        {program.area}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                        <Award size={13} aria-hidden="true" /> Título Oficial
+                      </span>
+                      {program.professionalFamily && (
+                        <span className="inline-flex items-center rounded-full border border-zinc-200/90 bg-zinc-100 px-2.5 py-1 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:bg-[#232732] dark:text-zinc-200">
+                          Familia: {program.professionalFamily}
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-2.5 font-display text-xl font-black leading-tight text-[#111827] dark:text-zinc-100 sm:text-2xl">
                       {program.name}
                     </h3>
@@ -454,20 +529,9 @@ export function ProgramDetailModal({
                       <SedeBadge sede={program.sede} sedeLabel={program.sedeLabel} />
                       <TurnoBadge turno={program.turno} />
                       <span className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-2.5 py-1 text-zinc-800 dark:bg-[#232732] dark:text-zinc-200">
-                        <Clock size={13} /> {program.duration}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200">
-                        {program.resolution}
+                        <Clock size={13} /> {program.duration} · {program.modality}
                       </span>
                     </div>
-                    {program.sedeNote && (
-                      <p className="mt-2 text-xs font-semibold text-[#B45309] dark:text-amber-300">
-                        Nota de sede: {program.sedeNote}.
-                      </p>
-                    )}
-                    <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                      Horarios de cursado: {program.turnoDetalle}.
-                    </p>
                   </div>
 
                   <button
@@ -480,8 +544,55 @@ export function ProgramDetailModal({
                   </button>
                 </div>
 
+                {/* Bloque resumen limpio y escaneable */}
+                <dl className="mt-5 grid gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-4 text-xs dark:border-zinc-800 dark:bg-[#161922] sm:grid-cols-2">
+                  <div>
+                    <dt className="font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Título oficial
+                    </dt>
+                    <dd className="mt-0.5 font-bold text-[#111827] dark:text-zinc-100">
+                      {program.officialTitle}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Duración y modalidad
+                    </dt>
+                    <dd className="mt-0.5 font-bold text-[#111827] dark:text-zinc-100">
+                      {program.duration} · Modalidad {program.modality}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Carga horaria oficial
+                    </dt>
+                    <dd className="mt-0.5 font-bold text-[#111827] dark:text-zinc-100">
+                      {program.workload.label}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-black uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Sede y turno
+                    </dt>
+                    <dd className="mt-0.5 font-bold text-[#111827] dark:text-zinc-100">
+                      {program.sedeLabel} · {program.turnoDetalle}
+                    </dd>
+                  </div>
+                </dl>
+
+                {program.sedeNote && (
+                  <p className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2 text-xs font-semibold text-[#92400E] dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-200">
+                    Nota de cursado y alcance: {program.sedeNote}.
+                  </p>
+                )}
+
+                {/* Distribución por campos de formación */}
+                <div className="mt-4">
+                  <FormationFieldsBar fields={program.formationFields} />
+                </div>
+
                 {/* Realidad del cursado y la profesión */}
-                <div className="mt-5 rounded-2xl border border-[#B91C1C]/20 bg-[#FEF2F2]/80 p-4 dark:border-red-400/25 dark:bg-red-500/10">
+                <div className="mt-4 rounded-2xl border border-[#B91C1C]/20 bg-[#FEF2F2]/80 p-4 dark:border-red-400/25 dark:bg-red-500/10">
                   <p className="mb-1.5 flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-red-300">
                     <Info size={14} /> Realidad del cursado y de la práctica profesional
                   </p>
@@ -490,11 +601,26 @@ export function ProgramDetailModal({
                   </p>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  {program.professionalProfile}
-                </p>
+                {(program.id === "prof-primaria-epja" || program.id === "prof-primaria-eib") && (
+                  <div className="mt-4 rounded-2xl border border-amber-200/90 bg-amber-50/75 px-4 py-3 text-xs leading-relaxed text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200">
+                    <strong className="font-extrabold">Comparativa EPJA vs. EIB:</strong> Ambos
+                    profesorados comparten la base oficial de Nivel Primario (34 UC + taller anual
+                    de acompañamiento · 4.096 h cátedra) en Sede Central. Se diferencian en{" "}
+                    <strong>Turno Mañana · Jóvenes y Adultos (EPJA)</strong> frente a{" "}
+                    <strong>Turno Tarde · Educación Intercultural Bilingüe (EIB)</strong>.
+                  </div>
+                )}
 
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="ies-surface-subtle mt-4 rounded-2xl p-4">
+                  <p className="mb-1.5 text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-red-300">
+                    ¿Qué vas a hacer al egresar?
+                  </p>
+                  <p className="text-xs leading-relaxed text-zinc-700 dark:text-zinc-200 sm:text-sm">
+                    {program.graduateRole}
+                  </p>
+                </div>
+
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div className="ies-surface-subtle rounded-2xl p-4">
                     <p className="mb-2 text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-red-300">
                       Principales tareas del perfil
@@ -535,10 +661,15 @@ export function ProgramDetailModal({
                   <CurriculumTabs
                     curriculum={program.curriculum}
                     planStatus={program.planStatus}
-                    planPendingMessage={program.planPendingMessage}
                     accentColor={visuals.color}
                   />
                 </div>
+
+                {/* Respaldo normativo discreto al pie del modal */}
+                <p className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                  <ShieldCheck size={13} className="shrink-0 text-zinc-400 dark:text-zinc-500" aria-hidden="true" />
+                  <span>{program.legalFootnote}</span>
+                </p>
 
                 <div className="mt-6 flex flex-col gap-3 border-t border-zinc-200/80 pt-5 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap gap-2.5">
@@ -595,7 +726,7 @@ export function InstitutionalContactBanner({
           </h3>
           <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-stone-100/90 sm:text-sm">
             <strong>{INSTITUTIONAL_INFO.preinscripcion.titulo}:</strong>{" "}
-            {INSTITUTIONAL_INFO.preinscripcion.periodo} ({INSTITUTIONAL_INFO.preinscripcion.normativa}).{" "}
+            {INSTITUTIONAL_INFO.preinscripcion.periodo}.{" "}
             {INSTITUTIONAL_INFO.preinscripcion.modalidad} Sede Central:{" "}
             <a
               href={INSTITUTIONAL_INFO.mapsUrl}
@@ -739,7 +870,8 @@ export function OfertaEducativa2027Section({
               </div>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-stone-100/90">
-              {INSTITUTIONAL_INFO.preinscripcion.normativa}.
+              Inscripción a 1.° año por Plataforma Nexo (procedimiento detallado a confirmar por
+              canales oficiales del IES).
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <button
@@ -923,105 +1055,136 @@ export function OfertaEducativa2027Section({
               </button>
             </div>
           ) : (
-            <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {filteredPrograms.map((prog, index) => {
-                const visuals = getAreaVisuals(prog.area);
-                const totalUnits =
-                  prog.curriculum.year1.length +
-                  prog.curriculum.year2.length +
-                  prog.curriculum.year3.length +
-                  prog.curriculum.year4.length;
+            <>
+              <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {filteredPrograms.map((prog, index) => {
+                  const visuals = getAreaVisuals(prog.area);
+                  const yearRangeLabel =
+                    prog.curriculum.year4.length > 0 ? "1.° a 4.° año" : "1.° a 3.° año";
+                  const shortUnitsChip = prog.curriculum.residencyWorkshop
+                    ? `${prog.curriculum.officialUnitsCount} UC + Taller (${yearRangeLabel})`
+                    : `${prog.curriculum.officialUnitsCount} espacios (${yearRangeLabel})`;
 
-                return (
-                  <motion.article
-                    key={prog.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.28,
-                      delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.24),
-                      ease: EASE_OUT_EXPO,
-                    }}
-                    className="ies-card-interactive relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6"
-                  >
-                    <div
-                      className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${visuals.barGradient}`}
-                    />
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold ${visuals.badgeClass}`}
-                        >
-                          <span>{visuals.icon}</span>
-                          {prog.area}
-                        </span>
-                        <span className="rounded-lg bg-zinc-100 px-2 py-0.5 text-[11px] font-bold text-zinc-700 dark:bg-[#232732] dark:text-zinc-300">
-                          {prog.resolution}
-                        </span>
-                      </div>
-
-                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                        <SedeBadge sede={prog.sede} size="xs" />
-                        <TurnoBadge turno={prog.turno} size="xs" />
-                      </div>
-
-                      <h3 className="mt-3.5 font-display text-lg font-black leading-snug text-[#111827] dark:text-zinc-100">
-                        {prog.name}
-                      </h3>
-                      <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[#991B1B] dark:text-amber-300">
-                        {prog.duration}
-                      </p>
-
-                      <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
-                        {prog.realityCheck}
-                      </p>
-
-                      {prog.sedeNote && (
-                        <p className="mt-2.5 rounded-lg border border-amber-200/80 bg-amber-50/75 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-200">
-                          {prog.sedeNote}.
-                        </p>
-                      )}
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {prog.planStatus === "completo" ? (
-                          <>
-                            <span className="rounded-lg bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200">
-                              {totalUnits} unidades curriculares (1.° a 4.° año)
-                            </span>
-                            {prog.coreSubjects.slice(0, 1).map((subj) => (
-                              <span
-                                key={subj}
-                                className="rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-700 dark:bg-[#232732] dark:text-zinc-300"
-                              >
-                                {subj}
-                              </span>
-                            ))}
-                          </>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-[#92400E] dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200">
-                            <FileClock size={12} />
-                            Plan de estudios completo en carga según Diseño Curricular vigente
+                  return (
+                    <motion.article
+                      key={prog.id}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.28,
+                        delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.24),
+                        ease: EASE_OUT_EXPO,
+                      }}
+                      className="ies-card-interactive relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-6"
+                    >
+                      <div
+                        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${visuals.barGradient}`}
+                      />
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold ${visuals.badgeClass}`}
+                          >
+                            <span>{visuals.icon}</span>
+                            {prog.area}
                           </span>
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-200">
+                            <Award size={11} aria-hidden="true" />
+                            Título Oficial
+                          </span>
+                        </div>
+
+                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                          <SedeBadge sede={prog.sede} size="xs" />
+                          <TurnoBadge turno={prog.turno} size="xs" />
+                        </div>
+
+                        <h3 className="mt-3.5 font-display text-lg font-black leading-snug text-[#111827] dark:text-zinc-100">
+                          {prog.name}
+                        </h3>
+                        <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-[#991B1B] dark:text-amber-300">
+                          {prog.duration} · Modalidad {prog.modality} · {prog.workload.hoursCatedra}
+                        </p>
+
+                        <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
+                          {prog.realityCheck}
+                        </p>
+
+                        {prog.sedeNote && (
+                          <p className="mt-2.5 rounded-lg border border-amber-200/80 bg-amber-50/75 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-200">
+                            {prog.sedeNote}.
+                          </p>
                         )}
+
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          <span className="rounded-lg bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-bold text-[#991B1B] dark:bg-red-500/15 dark:text-red-200">
+                            {shortUnitsChip}
+                          </span>
+                          {prog.coreSubjects.slice(0, 1).map((subj) => (
+                            <span
+                              key={subj}
+                              className="rounded-lg bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-700 dark:bg-[#232732] dark:text-zinc-300"
+                            >
+                              {subj}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 border-t border-zinc-200/75 pt-4 dark:border-zinc-800">
+                        <button
+                          type="button"
+                          onClick={() => setModalProgram(prog)}
+                          className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#FEF2F2] px-3.5 py-2 font-display text-xs font-extrabold text-[#991B1B] transition hover:bg-[#991B1B] hover:text-white active:scale-[0.985] dark:bg-red-500/15 dark:text-red-200 dark:hover:bg-[#DC2626] dark:hover:text-white"
+                        >
+                          <BookOpen size={15} />
+                          Ver ficha y plan ({yearRangeLabel})
+                        </button>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+
+              {filteredPrograms.some((p) => p.id === "prof-primaria-epja") &&
+                filteredPrograms.some((p) => p.id === "prof-primaria-eib") && (
+                  <div className="ies-card mt-6 rounded-[1.5rem] p-5 sm:p-6">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                      <div className="max-w-xl">
+                        <p className="text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-amber-300">
+                          Guía rápida · Dos Profesorados de Educación Primaria
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
+                          Ambos se cursan en <strong>Sede Central</strong>, duran{" "}
+                          <strong>4 años</strong> y comparten la base oficial de Nivel Primario (
+                          <strong>34 unidades curriculares + Taller de acompañamiento</strong> ·
+                          4.096 h cátedra). Elegí según tu turno y enfoque:
+                        </p>
+                      </div>
+                      <div className="grid gap-2.5 sm:grid-cols-2 lg:min-w-[430px]">
+                        <div className="ies-surface-subtle rounded-xl px-3.5 py-2.5 text-xs">
+                          <p className="font-extrabold text-[#111827] dark:text-zinc-100">
+                            Turno Mañana · Orientación EPJA
+                          </p>
+                          <p className="mt-0.5 text-zinc-600 dark:text-zinc-300">
+                            7:15 a 12:20 hs · Jóvenes y Adultos (desde 14 años), escuelas nocturnas
+                            y centros de alfabetización.
+                          </p>
+                        </div>
+                        <div className="ies-surface-subtle rounded-xl px-3.5 py-2.5 text-xs">
+                          <p className="font-extrabold text-[#111827] dark:text-zinc-100">
+                            Turno Tarde · Orientación EIB
+                          </p>
+                          <p className="mt-0.5 text-zinc-600 dark:text-zinc-300">
+                            13:30 a 18:30 hs · Educación Intercultural Bilingüe en escuelas urbanas,
+                            rurales y comunidades.
+                          </p>
+                        </div>
                       </div>
                     </div>
-
-                    <div className="mt-5 border-t border-zinc-200/75 pt-4 dark:border-zinc-800">
-                      <button
-                        type="button"
-                        onClick={() => setModalProgram(prog)}
-                        className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#FEF2F2] px-3.5 py-2 font-display text-xs font-extrabold text-[#991B1B] transition hover:bg-[#991B1B] hover:text-white active:scale-[0.985] dark:bg-red-500/15 dark:text-red-200 dark:hover:bg-[#DC2626] dark:hover:text-white"
-                      >
-                        <BookOpen size={15} />
-                        {prog.planStatus === "completo"
-                          ? "Ver plan de estudios (1.° a 4.° año)"
-                          : "Ver ficha de la tecnicatura"}
-                      </button>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </div>
+                  </div>
+                )}
+            </>
           )}
         </>
       )}
@@ -1063,7 +1226,7 @@ export function OfertaEducativa2027Section({
             {/* Ingreso Mayores de 25 años */}
             <div className="ies-card rounded-[1.85rem] p-6 sm:p-7">
               <span className="inline-flex items-center gap-2 rounded-xl border border-amber-300/70 bg-amber-50 px-3 py-1 text-xs font-black uppercase tracking-wider text-[#92400E] dark:border-amber-400/35 dark:bg-amber-500/18 dark:text-amber-200">
-                <GraduationCap size={14} /> {INSTITUTIONAL_INFO.ingresoMayores25.normativa}
+                <GraduationCap size={14} /> Acceso sin secundario completo
               </span>
               <h3 className="mt-3 font-display text-xl font-black text-[#111827] dark:text-zinc-100">
                 {INSTITUTIONAL_INFO.ingresoMayores25.titulo}
@@ -1213,6 +1376,51 @@ export function OfertaEducativa2027Section({
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Marco normativo y validez oficial */}
+          <div className="ies-card rounded-[1.85rem] p-6 sm:p-7">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="text-[#991B1B] dark:text-red-400" size={20} />
+              <h3 className="font-display text-lg font-black text-[#111827] dark:text-zinc-100">
+                Marco normativo y validez oficial
+              </h3>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-sm">
+              Todas las carreras del IES N.° 3 son públicas de gestión estatal y otorgan títulos
+              oficiales aprobados conforme a los Diseños Curriculares vigentes del Ministerio de
+              Educación de la Provincia de Jujuy.
+            </p>
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {ACTIVE_PROGRAMS.map((prog) => (
+                <li
+                  key={prog.id}
+                  className="ies-surface-subtle flex flex-col justify-between gap-1 rounded-xl px-4 py-3 text-xs"
+                >
+                  <span className="font-extrabold text-[#111827] dark:text-zinc-100">
+                    {prog.name}
+                  </span>
+                  <span className="text-zinc-600 dark:text-zinc-300">
+                    Título: {prog.officialTitle} · {prog.duration} · {prog.workload.label}
+                  </span>
+                  <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                    {prog.legalFootnote}
+                  </span>
+                </li>
+              ))}
+              <li className="ies-surface-subtle flex flex-col justify-between gap-1 rounded-xl px-4 py-3 text-xs">
+                <span className="font-extrabold text-[#111827] dark:text-zinc-100">
+                  {INSTITUTIONAL_INFO.ingresoMayores25.titulo}
+                </span>
+                <span className="text-zinc-600 dark:text-zinc-300">
+                  Vía institucional de acceso para aspirantes mayores de 25 años con primario
+                  completo y antecedentes laborales afines.
+                </span>
+                <span className="font-semibold text-zinc-500 dark:text-zinc-400">
+                  Normativa vigente — {INSTITUTIONAL_INFO.ingresoMayores25.normativa}
+                </span>
+              </li>
+            </ul>
           </div>
 
           <InstitutionalContactBanner onOpenMayores25={() => setShowMayores25(true)} />
