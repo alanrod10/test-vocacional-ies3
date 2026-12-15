@@ -713,55 +713,57 @@ export function InstitutionalContactBanner({
   onOpenMayores25?: () => void;
 }) {
   return (
-    <div className="ies-hero-panel relative overflow-hidden rounded-[1.85rem] p-6 text-white sm:p-7">
+    <div className="ies-hero-panel relative overflow-hidden rounded-[1.85rem] p-6 text-white sm:p-8">
       <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-amber-400/15 blur-2xl" />
-      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-        <div className="min-w-0 flex-1">
+      <div className="relative flex flex-col gap-6">
+        <div className="max-w-3xl">
           <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-amber-200">
-            <Calendar size={13} /> {INSTITUTIONAL_INFO.preinscripcion.titulo} ·{" "}
-            {INSTITUTIONAL_INFO.preinscripcion.periodo}
+            <Calendar size={13} aria-hidden="true" /> PREINSCRIPCIÓN CICLO 2027 · DEL 14 AL 29 DE
+            DICIEMBRE
           </p>
-          <h3 className="mt-2 font-display text-xl font-black leading-snug sm:text-2xl">
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Preinscripción por Plataforma Nexo y canales oficiales
           </h3>
-          <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-stone-100/90 sm:text-sm">
-            <strong>{INSTITUTIONAL_INFO.preinscripcion.titulo}:</strong>{" "}
-            {INSTITUTIONAL_INFO.preinscripcion.periodo}.{" "}
-            {INSTITUTIONAL_INFO.preinscripcion.modalidad} Sede Central:{" "}
+          <p className="mt-2.5 text-sm leading-relaxed text-white/90 sm:text-base">
+            La preinscripción a 1.° año para institutos de gestión estatal se realiza por Plataforma
+            Nexo (procedimiento detallado a confirmar por los canales oficiales del IES N.° 3).
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
+            Sede Central:{" "}
             <a
               href={INSTITUTIONAL_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir ubicación del IES N.° 3 en Google Maps"
-              className="underline decoration-amber-300/70 underline-offset-2 transition-colors hover:text-white hover:decoration-white"
+              className="font-semibold text-amber-200 underline decoration-amber-300/70 underline-offset-2 transition-colors hover:text-white hover:decoration-white"
             >
               {INSTITUTIONAL_INFO.direccion}
             </a>{" "}
-            · Secretaría Académica: {INSTITUTIONAL_INFO.horarioSecretaria}.
+            · Secretaría Académica: mañana de 8:30 a 12:00 hs y tarde de 14:00 a 17:30 hs.
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2.5">
+        <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
           <a
             href={INSTITUTIONAL_INFO.website}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 font-display text-xs font-black text-[#7F1D1D] shadow-[0_8px_20px_-6px_rgba(0,0,0,0.3)] transition hover:-translate-y-0.5 hover:bg-amber-50 active:scale-[0.985] sm:text-sm"
           >
-            <ExternalLink size={16} />
+            <ExternalLink size={16} aria-hidden="true" />
             Web oficial IES N.° 3
           </a>
           <a
             href={INSTITUTIONAL_INFO.telefonoUrl}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#B45309] to-[#D97706] px-4 py-2.5 font-display text-xs font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_-6px_rgba(180,83,9,0.5)] transition hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.985] sm:text-sm"
           >
-            <Phone size={16} />
+            <Phone size={16} aria-hidden="true" />
             Tel. {INSTITUTIONAL_INFO.telefono}
           </a>
           <a
             href={INSTITUTIONAL_INFO.emailUrl}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 font-display text-xs font-black text-white transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.985] sm:text-sm"
           >
-            <Mail size={16} />
+            <Mail size={16} aria-hidden="true" />
             {INSTITUTIONAL_INFO.email}
           </a>
           {onOpenMayores25 && (
@@ -770,7 +772,7 @@ export function InstitutionalContactBanner({
               onClick={onOpenMayores25}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-amber-300/40 bg-amber-400/15 px-4 py-2.5 font-display text-xs font-black text-amber-100 transition hover:bg-amber-400/25 sm:text-sm"
             >
-              <GraduationCap size={16} />
+              <GraduationCap size={16} aria-hidden="true" />
               Mayores de 25 años
             </button>
           )}
@@ -873,7 +875,7 @@ export function OfertaEducativa2027Section({
               Inscripción a 1.° año por Plataforma Nexo (procedimiento detallado a confirmar por
               canales oficiales del IES).
             </p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
               <button
                 type="button"
                 onClick={() => setActiveTab("admission")}
@@ -1149,8 +1151,8 @@ export function OfertaEducativa2027Section({
               {filteredPrograms.some((p) => p.id === "prof-primaria-epja") &&
                 filteredPrograms.some((p) => p.id === "prof-primaria-eib") && (
                   <div className="ies-card mt-6 rounded-[1.5rem] p-5 sm:p-6">
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                      <div className="max-w-xl">
+                    <div className="flex flex-col gap-4">
+                      <div className="max-w-3xl">
                         <p className="text-xs font-black uppercase tracking-wider text-[#991B1B] dark:text-amber-300">
                           Guía rápida · Dos Profesorados de Educación Primaria
                         </p>
@@ -1161,7 +1163,7 @@ export function OfertaEducativa2027Section({
                           4.096 h cátedra). Elegí según tu turno y enfoque:
                         </p>
                       </div>
-                      <div className="grid gap-2.5 sm:grid-cols-2 lg:min-w-[430px]">
+                      <div className="grid gap-3 sm:grid-cols-2">
                         <div className="ies-surface-subtle rounded-xl px-3.5 py-2.5 text-xs">
                           <p className="font-extrabold text-[#111827] dark:text-zinc-100">
                             Turno Mañana · Orientación EPJA

@@ -1938,7 +1938,7 @@ function ResultStep({
 
         {/* QR para celular + Botón reiniciar */}
         <div className="ies-surface-subtle mt-6 flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
             <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl border border-zinc-200 bg-white p-1.5 shadow-2xs">
               {shareQr ? (
                 <img

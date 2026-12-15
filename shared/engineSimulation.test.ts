@@ -158,8 +158,28 @@ describe("Laboratorio Psicométrico — Oferta Académica 2027 IES N.° 3 (Motor
         expect(audit[key].maxWeightedSum).toBe(12);
       }
 
+      expect(QUESTIONS.map((q) => q.id)).toEqual([
+        "q_ini_1",
+        "q_qui_1",
+        "q_epj_1",
+        "q_man_1",
+        "q_eib_1",
+        "q_ini_2",
+        "q_qui_2",
+        "q_epj_2",
+        "q_man_2",
+        "q_eib_2",
+        "q_ini_3",
+        "q_qui_3",
+        "q_epj_3",
+        "q_man_3",
+        "q_eib_3",
+      ]);
+
       QUESTIONS.forEach((q, idx) => {
         expect(q.numericId).toBe(idx + 1);
+        expect(q.prompt.trim().length).toBeGreaterThan(80);
+        expect(q.prompt).not.toMatch(/[«»]/);
         expect(q.competencyKey).not.toBe(q.secondaryCompetencyKey);
         expect(q.options).toHaveLength(4);
         expect(q.options.map((o) => o.id)).toEqual(["opt_0", "opt_1", "opt_2", "opt_3"]);

@@ -1030,7 +1030,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-epja",
     "practice",
     "🧩",
-    "Coordinar propuestas lúdicas, rutinas y acuerdos de convivencia en una sala de Jardín de Infantes de 20 a 30 niños y niñas, acompañando la diversidad y la inclusión educativa.",
+    "Coordinar juegos, rutinas y acuerdos de convivencia frente a una sala de 20 a 30 niños y niñas, integrando la diversidad y distintas necesidades de apoyo.",
     { S: 4, A: 2 }
   ),
   makeScenarioQuestion(
@@ -1040,7 +1040,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-mantenimiento-industrial",
     "practice",
     "🧪",
-    "Realizar muestreo mineralógico y petrográfico en campo y ejecutar análisis fisicoquímicos de minerales, aguas y suelos en laboratorio con protocolos de seguridad.",
+    "Tomar muestras de rocas, minerales, suelos o agua en terreno y realizar ensayos químicos en laboratorio siguiendo protocolos precisos de medición y seguridad.",
     { I: 3, R: 2, C: 1 }
   ),
   makeScenarioQuestion(
@@ -1050,7 +1050,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-eib",
     "practice",
     "📖",
-    "Planificar propuestas modulares de lectura, escritura y matemática aplicada para jóvenes y adultos (desde los 14 años) en escuelas nocturnas o centros de alfabetización.",
+    "Enseñar lectura, escritura y matemática práctica a jóvenes (desde los 14 años) y adultos que retoman la primaria en escuelas nocturnas o centros de alfabetización.",
     { S: 4, C: 2 }
   ),
   makeScenarioQuestion(
@@ -1060,7 +1060,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-quimica-minera",
     "practice",
     "⚙️",
-    "Inspeccionar equipos industriales y aplicar mantenimiento preventivo y predictivo (como análisis de vibraciones y termografía) para detectar fallas antes de que detengan la planta.",
+    "Inspeccionar motores, tableros eléctricos y equipos mecánicos, midiendo vibraciones o temperatura para detectar fallas a tiempo antes de que se detenga una máquina.",
     { R: 4, I: 1, C: 1 }
   ),
   makeScenarioQuestion(
@@ -1070,7 +1070,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "practice",
     "🌎",
-    "Enseñar en escuelas primarias urbanas, rurales o de plurigrado articulando los contenidos escolares con los saberes culturales locales y las lenguas maternas de cada comunidad.",
+    "Planificar clases de Lengua, Matemática y Ciencias para niños y niñas de nivel primario en aulas heterogéneas o de plurigrado, integrando saberes del territorio y recursos bilingües.",
     { S: 4, A: 1, E: 1 }
   ),
 
@@ -1082,7 +1082,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-eib",
     "context",
     "🍼",
-    "Acompañar la crianza, el juego y los primeros aprendizajes de bebés y niños pequeños (de 45 días a 2 años) en Jardín Maternal, en diálogo cotidiano con sus familias.",
+    "Acompañar el cuidado, la estimulación temprana y las rutinas diarias de bebés desde los 45 días en un jardín maternal, en diálogo constante con sus familias.",
     { S: 5, A: 1 }
   ),
   makeScenarioQuestion(
@@ -1092,7 +1092,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-mantenimiento-industrial",
     "context",
     "🔬",
-    "Controlar variables químicas e impacto ambiental en procesos mineros verificando el cumplimiento de normas ambientales y de gestión de calidad sustentable (ISO 14001 y 9001).",
+    "Monitorear procesos de tratamiento de minerales y parámetros ambientales en proyectos mineros o plantas, verificando normas de calidad y cuidado del entorno natural y comunitario.",
     { I: 4, C: 1, R: 1 }
   ),
   makeScenarioQuestion(
@@ -1102,7 +1102,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "context",
     "🤝",
-    "Acompañar a personas jóvenes y adultas que retoman su escolaridad primaria diseñando estrategias flexibles que integren sus saberes previos laborales y de vida.",
+    "Adaptar clases, horarios y evaluaciones flexibles para estudiantes adultos que trabajan o sostienen a sus familias, valorando sus saberes previos sin infantilizar el trato.",
     { S: 4, E: 1, I: 1 }
   ),
   makeScenarioQuestion(
@@ -1112,7 +1112,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-quimica-minera",
     "context",
     "🛠️",
-    "Interpretar planos CAD, tableros eléctricos, circuitos hidráulicos o neumáticos y sistemas automatizados (PLC y SCADA) para diagnosticar averías y restablecer equipos.",
+    "Diagnosticar averías y reparar instalaciones eléctricas, hidráulicas, neumáticas o sistemas automatizados en plantas industriales, mineras o empresas de servicios técnicos.",
     { R: 3, I: 2, C: 1 }
   ),
   makeScenarioQuestion(
@@ -1122,7 +1122,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-epja",
     "context",
     "🏫",
-    "Planificar clases situadas de lengua, ciencias y matemática en aulas pluriculturales de Jujuy promoviendo el diálogo intercultural y el respeto por las cosmovisiones locales.",
+    "Trabajar como docente en escuelas urbanas, rurales o de comunidades originarias de Jujuy, articulando proyectos educativos junto a familias e idóneos locales desde el diálogo intercultural.",
     { S: 4, I: 1, A: 1 }
   ),
 
@@ -1134,7 +1134,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-eib",
     "foundation",
     "📚",
-    "Transitar los dos primeros años con una base intensa de pedagogía, psicología, juego y observación en terreno (Práctica I y II) antes de abordar didácticas como Matemática (3.° año) y la Residencia frente a sala (4.° año).",
+    "Cursar los primeros años con fuerte base en pedagogía, psicología infantil y talleres expresivos (música, cuerpo, plástica y teatro) mientras hacés observaciones en terreno antes de quedar a cargo de una sala.",
     { S: 3, I: 2, A: 1 }
   ),
   makeScenarioQuestion(
@@ -1144,7 +1144,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-mantenimiento-industrial",
     "foundation",
     "📊",
-    "Preparar reactivos, caracterizar muestras de minerales en laboratorio y documentar ensayos técnicos con precisión para informes de higiene, seguridad y calidad minero-ambiental.",
+    "Estudiar química general, orgánica y ambiental junto con física, matemática aplicada y lectura de planos técnicos para interpretar procesos productivos sustentables.",
     { I: 3, C: 2, R: 1 }
   ),
   makeScenarioQuestion(
@@ -1154,7 +1154,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-inicial",
     "foundation",
     "✍️",
-    "Sostener procesos de alfabetización integral y formación ciudadana con grupos de edades heterogéneas en proyectos socioeducativos o escuelas primarias para jóvenes y adultos.",
+    "Formarte en las didácticas de todas las áreas de Nivel Primario (Lengua, Matemática y Ciencias) y en propuestas modulares conectadas con la vida cotidiana y el mundo del trabajo.",
     { S: 4, C: 2 }
   ),
   makeScenarioQuestion(
@@ -1164,7 +1164,7 @@ export const QUESTIONS: TestQuestion[] = [
     "tec-quimica-minera",
     "foundation",
     "🦺",
-    "Gestionar órdenes de trabajo, control de stock de repuestos y protocolos de seguridad e higiene para garantizar la continuidad operativa de una planta industrial o minera.",
+    "Aprender electrotécnica, mecánica, lectura de planos técnicos y organización de órdenes de trabajo y repuestos para mantener una línea de producción segura y continua.",
     { R: 3, C: 2, E: 1 }
   ),
   makeScenarioQuestion(
@@ -1174,7 +1174,7 @@ export const QUESTIONS: TestQuestion[] = [
     "prof-primaria-epja",
     "foundation",
     "🌱",
-    "Construir proyectos educativos y sociocomunitarios trabajando colaborativamente con familias, referentes e idóneos de comunidades originarias para fortalecer trayectorias bilingües.",
+    "Estudiar las didácticas de Nivel Primario junto con diversidad cultural y lenguas maternas para construir una enseñanza respetuosa de las identidades y cosmovisiones de cada comunidad.",
     { S: 4, A: 1, E: 1 }
   ),
 ];
